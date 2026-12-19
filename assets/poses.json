@@ -1,0 +1,45 @@
+{
+ "staging": {
+  "joints": {
+   "shoulder_pan": -38.11,
+   "shoulder_lift": -52.62,
+   "elbow_flex": 18.02,
+   "wrist_flex": 34.46,
+   "wrist_roll": 92.53
+  },
+  "weight_correction": {
+   "shoulder_pan": 0.53,
+   "shoulder_lift": -3.87,
+   "elbow_flex": -2.55,
+   "wrist_flex": -3.6,
+   "wrist_roll": 2.11
+  }
+ },
+ "demo": {
+  "joints": {
+   "shoulder_pan": -66.24,
+   "shoulder_lift": -52.62,
+   "elbow_flex": 18.02,
+   "wrist_flex": 34.46,
+   "wrist_roll": 92.53
+  },
+  "weight_correction": {
+   "shoulder_pan": 0.28,
+   "shoulder_lift": -3.87,
+   "elbow_flex": -2.55,
+   "wrist_flex": -3.6,
+   "wrist_roll": 2.11
+  }
+ },
+ "rest": {
+  "joints": {
+   "shoulder_pan": -66.24,
+   "shoulder_lift": -103.6,
+   "elbow_flex": 75.4,
+   "wrist_flex": 29.6,
+   "wrist_roll": 82.0
+  },
+  "torque": "off",
+  "note": "set by hand: rests on the grinder and printed parts, not the camera"
+ }
+}
