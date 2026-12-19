@@ -1,0 +1,31 @@
+# proto-file: intrinsic/assets/hardware_devices/proto/v1/hardware_device_manifest.proto
+# proto-message: intrinsic_proto.hardware_devices.v1.HardwareDeviceManifest
+
+metadata {
+  id {
+    name: "overhead_d435"
+    package: "com.piperbot"
+  }
+  vendor {
+    display_name: "piper-bot"
+  }
+  display_name: "Overhead RealSense D435"
+  documentation {
+    description: "Colour and depth from above the table."
+  }
+  asset_tags: ASSET_TAG_CAMERA
+}
+graph {
+  nodes {
+    key: "scene_object"
+    value {
+      asset: "com.piperbot.overhead_d435_scene_object"
+    }
+  }
+  nodes {
+    key: "service"
+    value {
+      asset: "com.piperbot.real_camera_service"
+    }
+  }
+}

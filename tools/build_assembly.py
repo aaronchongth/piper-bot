@@ -1,4 +1,5 @@
-"""Write assets/piper_bot.xml (the arm with the grinder wrist) and the pictures in docs/.
+"""Write assets/piper_bot.xml (the arm with the grinder wrist) and the pictures in docs/. Also assets/piper_bot_d435.xml,
+the same with a RealSense D435 as the overhead camera.
 
   uv run python tools/build_assembly.py
 
@@ -42,6 +43,14 @@ Y_UP = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]])           # piece -> base
 TILT = math.radians(25)                                       # the camera plate's, forward from straight down
 DOWN = np.array([math.sin(TILT), 0, -math.cos(TILT)])
 OVER = Y_UP @ (MAST + 179.83 * np.array([math.cos(TILT), math.sin(TILT), 0])) + 318.7 * -DOWN   # on the plate's back, between its screw holes
+# Or a RealSense D435 on its own top piece (SO-ARM100 pull request 128), which is drawn in its print pose.
+D435_TOP = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]])       # print pose -> the mast pieces' frame
+D435_OFF = MAST + [-12.7, 156, 126.35]
+D435_LOOK = Y_UP @ [.3981, -.9173, .006]                      # out of the camera plate: 23.5 degrees forward from straight down
+D435_BACK = Y_UP @ (MAST + [31.91, 369.03, .10])              # on the plate, midway between its two screw holes
+D435 = (90, 25, 25.05)                                        # width, height, depth
+D435_ZERO = 25.05 - 4.3                                       # depth is measured from here, in front of the camera's back
+D435_LEFT = 17.5                                              # the left imager, where depth is seen from, off the middle
 G = mujoco.mjtGeom
 
 
@@ -60,7 +69,7 @@ def camera_axes(look, up):
     return quat(np.c_[np.cross(look, up), up, -np.asarray(look)])
 
 
-def build(explode=0.0):
+def build(explode=0.0, d435=False):
     s = mujoco.MjSpec.from_file(str(MJCF))
     s.modelname = "piper_bot"
     grip = s.body("gripper")
@@ -121,21 +130,42 @@ def build(explode=0.0):
 
     over = s.body("base").add_body(name="overhead_mount")
     for n, (t, rgba) in MOUNT.items():
-        m = s.add_mesh(name=n, file=f"../overhead_cam_mount/{n}.stl", scale=[1e-3] * 3, inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL)
-        show(over, name=n, type=G.mjGEOM_MESH, meshname=m.name, pos=Y_UP @ t, quat=quat(Y_UP), rgba=rgba)
-    # the board is on the plate's back and the lens comes through it
-    axes = camera_axes(DOWN, [math.cos(TILT), 0, math.sin(TILT)])
-    show(over, name="overhead_board", type=G.mjGEOM_BOX, size=[.016, .016, .0025], pos=OVER - 2.5 * DOWN, quat=axes, rgba=(.1, .45, .2, 1))
-    show(over, name="overhead_lens", type=G.mjGEOM_CYLINDER, size=[.007, .006, 0], pos=OVER + 6 * DOWN, quat=axes, rgba=(.05, .05, .05, 1))
-    over.add_camera(name="overhead_cam", pos=mm(OVER + 13 * DOWN), quat=axes, fovy=70.5)
+        r, folder = Y_UP, "overhead_cam_mount"
+        if d435 and n == "cam_mount_top":
+            t, r, folder = D435_OFF, Y_UP @ D435_TOP, "overhead_cam_mount_d435"
+        m = s.add_mesh(name=n, file=f"../{folder}/{n}.stl", scale=[1e-3] * 3, inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL)
+        show(over, name=n, type=G.mjGEOM_MESH, meshname=m.name, pos=Y_UP @ t, quat=quat(r), rgba=rgba)
+    if d435:
+        look = D435_LOOK / np.linalg.norm(D435_LOOK)
+        up = np.array([1, 0, 0]) - look[0] * look
+        up /= np.linalg.norm(up)
+        right, axes = np.cross(look, up), camera_axes(look, up)
+        w, h, deep = D435
+        # drawn 5 mm short: Gazebo's depth camera sits inside the housing, and would see its front from within
+        drawn, silver = deep - 5, (.75, .76, .78, 1)
+        middle = D435_BACK + drawn / 2 * look
+        show(over, name="d435_body", type=G.mjGEOM_BOX, size=np.array([w - h, h, drawn]) / 2e3, pos=middle, quat=axes, rgba=silver)
+        for n, side in ("left", -1), ("right", 1):
+            show(over, name="d435_" + n, type=G.mjGEOM_CYLINDER, size=[h / 2e3, drawn / 2e3, 0], pos=middle + side * (w - h) / 2 * right, quat=axes, rgba=silver)
+        show(over, name="d435_glass", type=G.mjGEOM_BOX, size=[(w - h) / 2e3, .008, .0003], pos=D435_BACK + drawn * look, quat=axes, rgba=(.05, .05, .05, 1))
+        over.add_camera(name="overhead_cam", pos=mm(D435_BACK + D435_ZERO * look - D435_LEFT * right), quat=axes, fovy=58.3)
+    else:
+        # the board is on the plate's back and the lens comes through it
+        axes = camera_axes(DOWN, [math.cos(TILT), 0, math.sin(TILT)])
+        show(over, name="overhead_board", type=G.mjGEOM_BOX, size=[.016, .016, .0025], pos=OVER - 2.5 * DOWN, quat=axes, rgba=(.1, .45, .2, 1))
+        show(over, name="overhead_lens", type=G.mjGEOM_CYLINDER, size=[.007, .006, 0], pos=OVER + 6 * DOWN, quat=axes, rgba=(.05, .05, .05, 1))
+        over.add_camera(name="overhead_cam", pos=mm(OVER + 13 * DOWN), quat=axes, fovy=70.5)
     foot, mast = Y_UP @ FOOT, Y_UP @ MAST
     for name, lo, hi, mass in (   # masses are guesses: part-filled prints
             ("cover_arm_base", (-21, -79.6, -7.5), (68.8, 79.6, -.1), .05),
             ("cover_foot", (foot[0], 79.5, foot[2]), (foot[0] + 37.5, 152.6, foot[2] + 11), .05),
             ("cover_mast", (mast[0] - 12.8, mast[1] - 18.4, foot[2]), (mast[0] + 12.8, mast[1] + 18.4, mast[2] + 358), .30),
+            ("cover_overhead_plate", (mast[0] + 11, mast[1] - 27.6, mast[2] + 340), (mast[0] + 38.5, mast[1] + 27.6, mast[2] + 376), .02) if d435 else
             ("cover_overhead_camera", (mast[0] + 12, mast[1] - 18.4, mast[2] + 345), (mast[0] + 47, mast[1] + 18.4, mast[2] + 380), .03)):
         lo, hi = np.array(lo), np.array(hi)
         cover(over, name, G.mjGEOM_BOX, (hi - lo) / 2e3, (lo + hi) / 2, mass)
+    if d435:
+        cover(over, "cover_overhead_camera", G.mjGEOM_BOX, np.array(D435) / 2e3, D435_BACK + deep / 2 * look, .072, axes)
 
     act = s.add_actuator(s.find_default("sts3215"))
     act.name, act.target, act.trntype = "gripper", "gripper", mujoco.mjtTrn.mjTRN_JOINT
@@ -190,11 +220,11 @@ def scene(s):
 
 
 def main():
-    s = build()
-    s.compile()
-    xml = re.sub(r'meshdir="assets/?"', 'meshdir="so101/assets"', s.to_xml())
-    f = ASSETS / "piper_bot.xml"
-    f.write_text("<!-- Written by tools/build_assembly.py; do not edit. Arm from TheRobotStudio/SO-ARM100, Apache-2.0. -->\n" + xml)
+    for f, d435 in (ASSETS / "piper_bot_d435.xml", True), (ASSETS / "piper_bot.xml", False):
+        s = build(d435=d435)
+        s.compile()
+        xml = re.sub(r'meshdir="assets/?"', 'meshdir="so101/assets"', s.to_xml())
+        f.write_text("<!-- Written by tools/build_assembly.py; do not edit. Arm from TheRobotStudio/SO-ARM100, Apache-2.0. -->\n" + xml)
     m = mujoco.MjModel.from_xml_path(str(f))
     print(f, "joints", [m.joint(i).name for i in range(m.njnt)], "keys", [m.key(i).name for i in range(m.nkey)],
           f"wrist mass {m.body('grinder_wrist').subtreemass[0]:.2f} kg")

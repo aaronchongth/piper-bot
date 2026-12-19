@@ -6,6 +6,9 @@ load("@intrinsic-core//intrinsic_sdk/intrinsic/assets/services/build_defs:servic
 
 package(default_visibility = ["//visibility:public"])
 
+# tools/move/obstacles.py takes the arm's shape from it.
+exports_files(["piper_grinder.sdf"])
+
 # The grinder's drive, turned by the arm's sixth motor, as a hardware device of its own. For
 # simulation only, like //models/piper_arm.
 _STUB = "@intrinsic-core//intrinsic_control/intrinsic/icon/hardware_modules/gazebo_hwm_stub:gazebo_hwm_stub_image.tar"

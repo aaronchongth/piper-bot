@@ -1,0 +1,13 @@
+# proto-file: google/protobuf/any.proto
+# proto-message: google.protobuf.Any
+
+# The overhead D435, for Core's ROS camera service. Simulation does not use device_id, but it must not be empty. For a
+# real camera it is the serial number that the RealSense driver reports.
+[type.googleapis.com/intrinsic_proto.perception.v1.CameraConfig] {
+  identifier {
+    ros {
+      device_id: "simulated"
+      driver_type: "realsense"
+    }
+  }
+}

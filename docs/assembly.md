@@ -54,6 +54,13 @@ top plate, and the lens looks through it, 25 degrees forward from straight down.
 
 `piper_bot/rest.py` and `stage.py` do not know about the mount.
 
+**Or a RealSense D435**, on the mount's other top piece from
+[SO-ARM100 pull request 128](https://github.com/TheRobotStudio/SO-ARM100/pull/128), unchanged, in
+`assets/so101/overhead_cam_mount_d435/`. The rest of the mast is the same. It looks 23.5 degrees forward from straight
+down. `assets/piper_bot_d435.xml` is the model with it, and only the simulation uses that so far
+([intrinsic.md](intrinsic.md#see-and-avoid-with-an-overhead-d435)). The camera's top faces the front, as built. On
+the real mount the table came out 2.3 degrees and 1 mm off this design.
+
 ## The model
 
 `assets/piper_bot.xml` is the whole robot in MuJoCo, with `rest`, `staging` and `demo` as keyframes:

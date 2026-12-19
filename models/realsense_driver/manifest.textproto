@@ -1,0 +1,68 @@
+# proto-file: intrinsic/assets/services/proto/service_manifest.proto
+# proto-message: intrinsic_proto.services.ServiceManifest
+
+metadata {
+  id {
+    package: "com.piperbot"
+    name: "realsense_driver"
+  }
+  vendor {
+    display_name: "piper-bot"
+  }
+  documentation {
+    description: "ROS driver for every RealSense camera on this machine."
+  }
+  display_name: "RealSense driver"
+}
+service_def {
+  real_spec {
+    image {
+      archive_filename: "realsense_driver.tar"
+      settings {
+        volume_mounts {
+          name: "usb"
+          mount_path: "/dev/bus/usb"
+        }
+        security_context {
+          privileged: true    # for the camera's /dev/video* and /dev/media* nodes
+        }
+      }
+    }
+    settings {
+      host_network: true
+      volumes {
+        name: "usb"
+        host_path {
+          path: "/dev/bus/usb"
+        }
+      }
+    }
+  }
+  sim_spec {
+    image {
+      archive_filename: "realsense_driver.tar"
+      settings {
+        volume_mounts {
+          name: "usb"
+          mount_path: "/dev/bus/usb"
+        }
+        security_context {
+          privileged: true    # for the camera's /dev/video* and /dev/media* nodes
+        }
+        # No host network in simulation, so the router goes by its name in the cluster.
+        env_vars {
+          name: "ZENOH_CONFIG_OVERRIDE"
+          value: "connect/endpoints=[\"tcp/zenoh-router.app-intrinsic-base.svc.cluster.local:7447\"]"
+        }
+      }
+    }
+    settings {
+      volumes {
+        name: "usb"
+        host_path {
+          path: "/dev/bus/usb"
+        }
+      }
+    }
+  }
+}

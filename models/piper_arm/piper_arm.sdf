@@ -47,8 +47,8 @@
         <geometry><box><size>0.035 0.0368 0.035</size></box></geometry>
       </collision>
       <collision name="base_8">
-        <pose>-0.00216999946 0.15950967 -0.00379999813 0 -0 0</pose>
-        <geometry><box><size>0.0237 0.0060607 0.0072</size></box></geometry>
+        <pose>-0.00216999946 0.158713211 -0.00379999813 0 -0 0</pose>
+        <geometry><box><size>0.0237 0.0076536 0.0072</size></box></geometry>
       </collision>
     </link>
     <link name="shoulder_link">
@@ -156,8 +156,8 @@
         <geometry><box><size>0.072 0.063 0.046</size></box></geometry>
       </collision>
       <collision name="gripper_5">
-        <pose>-0.00550571695 -0.0020000028 -0.0387001461 3.14159265 -0 0</pose>
-        <geometry><box><size>0.070989 0.052 0.0794</size></box></geometry>
+        <pose>-0.00550571695 0.0588608884 -0.0234002937 3.14159265 -0 0</pose>
+        <geometry><box><size>0.070989 0.17372 0.11</size></box></geometry>
       </collision>
     </link>
     <joint name="shoulder_pan" type="revolute">

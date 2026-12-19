@@ -43,3 +43,24 @@ py_binary(
         "@intrinsic_apis//intrinsic/icon/proto:joint_space_py_pb2",
     ],
 )
+
+py_binary(
+    name = "obstacles",
+    srcs = ["obstacles.py"],
+    data = [
+        "//models/piper_arm:piper_arm_d435.sdf",
+        "//models/piper_grinder:piper_grinder.sdf",
+    ],
+    deps = [
+        ":motion",
+        "@com_google_absl_py//absl:app",
+        "@com_google_absl_py//absl/flags",
+        "@intrinsic-core//intrinsic_motion_planning/intrinsic/motion_planning/skills:move_robot_py_pb2",
+        "@intrinsic-core//intrinsic_perception/intrinsic/perception/client/v1/python/camera:cameras",
+        "@intrinsic-core//intrinsic_sdk/intrinsic/math/python:data_types",
+        "@intrinsic-core//intrinsic_sdk/intrinsic/resources/client:resource_registry_client",
+        "@intrinsic-core//intrinsic_sdk/intrinsic/solutions:deployments",
+        "@intrinsic-core//intrinsic_sdk/intrinsic/solutions:errors",
+        "@intrinsic_apis//intrinsic/icon/proto:joint_space_py_pb2",
+    ],
+)

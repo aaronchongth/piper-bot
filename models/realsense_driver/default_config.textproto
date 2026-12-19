@@ -1,0 +1,5 @@
+# proto-file: google/protobuf/any.proto
+# proto-message: google.protobuf.Any
+
+# No serials: every RealSense on the machine.
+[type.googleapis.com/realsense_driver.RealSenseDriverConfig] {}

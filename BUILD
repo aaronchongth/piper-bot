@@ -5,32 +5,103 @@ load("//bazel:imported_asset.bzl", "imported_asset_bundle")
 package(default_visibility = ["//visibility:public"])
 
 # The arm in simulation: ICON, the motion planner, Gazebo and the ROS 2 bridge for RViz. See docs/intrinsic.md.
+ASSETS = [
+    "@intrinsic-core//intrinsic/simulation/gazebo/asset:gazebo_simulator_type",
+    "@intrinsic-core//intrinsic_control/intrinsic/icon/machines/common:generic_icon_mainloop_type",
+    "@intrinsic-core//incode/motion_planning/skills:move_robot_skill",
+    "@intrinsic-core//intrinsic_motion_planning/intrinsic/motion_planning/service:motion_planner_service_asset",
+    "//models/piper_grinder",
+    "//models/post",
+    "//models/table",
+    ":flowstate_ros_bridge_asset",
+]
+
+INSTANCES = [
+    ":flowstate_ros_bridge",
+    ":gazebo_simulator",
+    ":icon",
+    ":motion_planner_service",
+    ":piper_arm",
+    ":piper_grinder",
+    ":post",
+    ":table",
+]
+
+# As many as PILLARS in tools/build_sdf.py and tools/move/obstacles.py.
+PILLARS = ["pillar_%d" % i for i in range(40)]
+
 intrinsic_solution(
     name = "piper_solution",
-    assets = [
-        "@intrinsic-core//intrinsic/simulation/gazebo/asset:gazebo_simulator_type",
-        "@intrinsic-core//intrinsic_control/intrinsic/icon/machines/common:generic_icon_mainloop_type",
-        "@intrinsic-core//incode/motion_planning/skills:move_robot_skill",
-        "@intrinsic-core//intrinsic_motion_planning/intrinsic/motion_planning/service:motion_planner_service_asset",
-        "//models/piper_arm",
-        "//models/piper_grinder",
-        "//models/post",
-        "//models/table",
-        ":flowstate_ros_bridge_asset",
-    ],
+    assets = ASSETS + ["//models/piper_arm"],
     default_operation_mode = "sim",
-    instances = [
-        ":flowstate_ros_bridge",
-        ":gazebo_simulator",
-        ":icon",
-        ":motion_planner_service",
-        ":piper_arm",
-        ":piper_grinder",
-        ":post",
-        ":table",
-    ],
+    instances = INSTANCES,
     object_world_updates = ["//configs:scene.updates.pbtxt"],
 )
+
+D435_ASSETS = ASSETS + [
+    "//models/pillar",
+    "//models/piper_arm:piper_arm_d435",
+]
+
+D435_INSTANCES = INSTANCES + [":" + p for p in PILLARS]
+
+D435_UPDATES = [
+    "//configs:scene.updates.pbtxt",
+    "//configs:d435.updates.pbtxt",
+]
+
+# The same with a RealSense D435 as the overhead camera, and what tools/move/obstacles.py needs.
+intrinsic_solution(
+    name = "piper_d435_solution",
+    assets = D435_ASSETS + ["//models/overhead_d435"],
+    default_operation_mode = "sim",
+    instances = D435_INSTANCES + [":overhead_d435"],
+    object_world_updates = D435_UPDATES,
+)
+
+# The arm simulated, the D435 real: tools/build_camera_image.sh first.
+intrinsic_solution(
+    name = "piper_real_d435_solution",
+    assets = D435_ASSETS + [
+        "//models/overhead_d435:overhead_d435_real",
+        "//models/realsense_driver",
+    ],
+    default_operation_mode = "sim",
+    instances = D435_INSTANCES + [
+        ":overhead_d435_real",
+        ":realsense_driver",
+    ],
+    object_world_updates = D435_UPDATES,
+)
+
+intrinsic_asset_instance(
+    name = "overhead_d435",
+    asset = "com.piperbot.overhead_d435",
+    instance_name = "overhead_d435",
+    service_config = "//configs:d435_camera.textproto",
+)
+
+intrinsic_asset_instance(
+    name = "overhead_d435_real",
+    asset = "com.piperbot.overhead_d435",
+    instance_name = "overhead_d435",
+    service_config = "//configs:d435_real_camera.textproto",
+)
+
+intrinsic_asset_instance(
+    name = "realsense_driver",
+    asset = "com.piperbot.realsense_driver",
+    instance_name = "realsense_driver",
+)
+
+[
+    intrinsic_asset_instance(
+        name = p,
+        asset = "com.piperbot.pillar",
+        instance_name = p,
+    )
+    for p in PILLARS
+]
 
 intrinsic_asset_instance(
     name = "piper_arm",

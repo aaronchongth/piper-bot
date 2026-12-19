@@ -1,0 +1,81 @@
+# proto-file: intrinsic/assets/services/proto/service_manifest.proto
+# proto-message: intrinsic_proto.services.ServiceManifest
+
+# Core's ROS camera service with its real image in simulation too. Core's own manifest has Gazebo's pictures there.
+
+metadata {
+  id {
+    package: "com.piperbot"
+    name: "real_camera_service"
+  }
+  vendor {
+    display_name: "piper-bot"
+  }
+  documentation {
+    description: "Core's ROS camera service, for a real camera also while the arm is simulated."
+  }
+  display_name: "Real camera service"
+  asset_tag: ASSET_TAG_CAMERA
+}
+service_def {
+  config_message_full_name: "intrinsic_proto.perception.v1.CameraConfig"
+  service_proto_prefixes: "/intrinsic_proto.perception.v1.CameraConfigService/"
+  service_proto_prefixes: "/intrinsic_proto.perception.v1.CameraService/"
+  real_spec {
+    image {
+      archive_filename: "ros_camera_service_image.tar"
+      settings {
+        volume_mounts {
+          name: "tmp"
+          mount_path: "/tmp"
+        }
+        security_context {
+          posix_capabilities {
+            add: [POSIX_CAPABILITY_SYS_RAWIO]
+          }
+        }
+        requires_rtpc_node: false
+      }
+    }
+    settings {
+      host_network: true
+      volumes {
+        name: "tmp"
+        empty_dir {
+          medium: EMPTY_DIR_MEDIUM_MEMORY
+        }
+      }
+    }
+  }
+  sim_spec {
+    image {
+      archive_filename: "ros_camera_service_image.tar"
+      settings {
+        volume_mounts {
+          name: "tmp"
+          mount_path: "/tmp"
+        }
+        security_context {
+          posix_capabilities {
+            add: [POSIX_CAPABILITY_SYS_RAWIO]
+          }
+        }
+        requires_rtpc_node: false
+      }
+    }
+    settings {
+      volumes {
+        name: "tmp"
+        empty_dir {
+          medium: EMPTY_DIR_MEDIUM_MEMORY
+        }
+      }
+    }
+  }
+  service_state_config {
+    service_versions: INTRINSIC_PROTO_SERVICES_V1_SERVICE_STATE
+  }
+  dynamic_reconfiguration_config {
+    service_versions: INTRINSIC_PROTO_SERVICES_V1_DYNAMIC_RECONFIGURATION
+  }
+}

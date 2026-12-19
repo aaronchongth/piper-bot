@@ -6,6 +6,9 @@ load("@intrinsic-core//intrinsic_sdk/intrinsic/assets/services/build_defs:servic
 
 package(default_visibility = ["//visibility:public"])
 
+# tools/move/obstacles.py takes the arm's shape from it.
+exports_files(["piper_arm_d435.sdf"])
+
 # The arm with its grinder wrist, as an ICON hardware device for simulation: Gazebo runs the
 # hardware module itself, so the device ships Intrinsic's stub image for both modes. The real
 # arm needs a driver here.
@@ -15,7 +18,10 @@ _STUB = "@intrinsic-core//intrinsic_control/intrinsic/icon/hardware_modules/gaze
 sdf_scene_object(
     name = "sdf",
     src = "piper_arm.sdf",
-    sdf_assets = glob(["*.glb"]),
+    sdf_assets = glob(
+        ["*.glb"],
+        exclude = ["*_d435.glb"],
+    ),
     updates_pbtxts = [
         "limits.updates.pbtxt",
         "poses.updates.pbtxt",
@@ -51,6 +57,35 @@ intrinsic_hardware_device(
     name = "piper_arm",
     assets = [
         ":scene_object",
+        ":service",
+    ],
+    manifest = "manifest.textproto",
+)
+
+# The same arm with a RealSense D435 as the overhead camera. It has the same asset IDs, so a solution takes one or the other.
+sdf_scene_object(
+    name = "sdf_d435",
+    src = "piper_arm_d435.sdf",
+    sdf_assets = glob(
+        ["*.glb"],
+        exclude = ["base.glb"],
+    ),
+    updates_pbtxts = [
+        "limits.updates.pbtxt",
+        "poses.updates.pbtxt",
+    ],
+)
+
+intrinsic_scene_object(
+    name = "scene_object_d435",
+    manifest = "scene_object_manifest.textproto",
+    scene_object = ":sdf_d435",
+)
+
+intrinsic_hardware_device(
+    name = "piper_arm_d435",
+    assets = [
+        ":scene_object_d435",
         ":service",
     ],
     manifest = "manifest.textproto",

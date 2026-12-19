@@ -31,8 +31,8 @@
         <geometry><box><size>0.019794 0.0004 0.019944</size></box></geometry>
       </collision>
       <collision name="grinder_drive_2">
-        <pose>0 -0.103141807 0 0 -0 0</pose>
-        <geometry><box><size>0.066 0.057716 0.066</size></box></geometry>
+        <pose>0 -0.103130859 0 0 -0 0</pose>
+        <geometry><box><size>0.066 0.057738 0.066</size></box></geometry>
       </collision>
     </link>
     <joint name="gripper" type="revolute">

@@ -1,0 +1,17 @@
+# proto-file: google/protobuf/any.proto
+# proto-message: google.protobuf.Any
+
+# The real overhead D435. device_id is its serial number, as the driver's log has it ("Device Serial No"), not as lsusb does.
+# Settings are the driver's own parameters. Infrared stays off: depth is all that is used, and it saves USB bandwidth.
+[type.googleapis.com/intrinsic_proto.perception.v1.CameraConfig] {
+  identifier {
+    ros {
+      device_id: "141722074564"
+      driver_type: "realsense"
+    }
+  }
+  camera_settings { name: "enable_color" bool_value: true }
+  camera_settings { name: "enable_depth" bool_value: true }
+  camera_settings { name: "enable_infra1" bool_value: false }
+  camera_settings { name: "enable_infra2" bool_value: false }
+}

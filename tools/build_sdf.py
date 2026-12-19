@@ -1,5 +1,6 @@
 """Write models/piper_arm and models/piper_grinder (SDF, meshes, limits, poses) from assets/piper_bot.xml, for
-Intrinsic Core. Also the meshes of models/table and models/post.
+Intrinsic Core. Also the meshes of models/table, models/post and models/pillar, and
+from assets/piper_bot_d435.xml the arm with a RealSense D435 overhead and its scene, configs/d435.updates.pbtxt.
 
     uv run python tools/build_sdf.py
 
@@ -30,6 +31,9 @@ EFFORT = 2.94                        # STS3215 12 V stall torque, N m
 MARGIN = math.radians(1)             # application limits stay this far inside the joint's range
 POST = (0.04, 0.04, 0.16)            # m, as in models/post/post.sdf
 POST_COLOUR = (.85, .20, .10, 1)
+PILLAR = (0.05, 0.05, 0.40)          # m, as in models/pillar/pillar.sdf and tools/move/obstacles.py
+PILLAR_COLOUR = (.95, .65, .10, 1)
+PILLARS = 40                         # as in BUILD and tools/move/obstacles.py
 START = "staging"                    # where the simulated arm starts: clear of the table
 G = mujoco.mjtGeom
 BOX_FACES = np.array([(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1),
@@ -125,6 +129,18 @@ def pose(p, r):
     return " ".join(f"{x:.9g}" for x in (*p, roll, pitch, yaw))
 
 
+def surface(v, f, step=0.002):
+    """Points all over the faces, not only at their corners: a big flat face can leave the boxes between its corners."""
+    out = [v]
+    for a, b, c in v[f]:
+        n = math.ceil(max(np.linalg.norm(b - a), np.linalg.norm(c - a), np.linalg.norm(c - b)) / step)
+        if n > 1:
+            i, j = np.divmod(np.arange((n + 1) ** 2), n + 1)
+            i, j = i[i + j <= n, None] / n, j[i + j <= n, None] / n
+            out.append(a + i * (b - a) + j * (c - a))
+    return np.concatenate(out)
+
+
 def collision_boxes(m, b):
     """(centre, rotation, size) of boxes that cover body b: the model's own covers, then whatever sticks out of them."""
     geoms = [g for g in range(m.ngeom) if m.geom_bodyid[g] == b]
@@ -137,8 +153,8 @@ def collision_boxes(m, b):
         r = rotation(m.geom_quat[g])
         boxes.append((m.geom_pos[g] + r @ ((lo + hi) / 2), r, hi - lo))
     for g in drawn if covers else []:
-        v = triangles(m, g)[0] @ rotation(m.geom_quat[g]).T + m.geom_pos[g]
-        out = v[np.all([(abs((v - c) @ r) > s / 2 + 0.001).any(1) for c, r, s in boxes], 0)]
+        v = surface(*triangles(m, g)) @ rotation(m.geom_quat[g]).T + m.geom_pos[g]
+        out = v[np.all([(abs((v - c) @ r) > s / 2 + 0.002).any(1) for c, r, s in boxes], 0)]
         if len(out):
             lo, hi = out.min(0), out.max(0)
             boxes.append(((lo + hi) / 2, np.eye(3), hi - lo))
@@ -199,9 +215,9 @@ def frame_text(name, link, where):
 """
 
 
-def write_sdf(name, content):
-    (MODELS / name / f"{name}.sdf").write_text(f"""<?xml version="1.0"?>
-<!-- Written by tools/build_sdf.py from assets/piper_bot.xml; do not edit. Arm from TheRobotStudio/SO-ARM100, Apache-2.0. -->
+def write_sdf(name, content, variant=""):
+    (MODELS / name / f"{name}{variant}.sdf").write_text(f"""<?xml version="1.0"?>
+<!-- Written by tools/build_sdf.py from assets/piper_bot{variant}.xml; do not edit. Arm from TheRobotStudio/SO-ARM100, Apache-2.0. -->
 <sdf xmlns:intrinsic="https://intrinsic.ai/" version="1.9">
   <model name="{name}">
     <intrinsic:ik_solver>kinematic_chain</intrinsic:ik_solver>
@@ -241,8 +257,9 @@ def write_updates(m, name, joints):
                   for k, q in keys.items()) + "  }\n}\n")
 
 
-def main():
-    m = mujoco.MjModel.from_xml_path(str(ROOT / "assets/piper_bot.xml"))
+def write_arm(variant=""):
+    """The arm and the grinder. A variant differs in what is fixed to the base, so only that is written."""
+    m = mujoco.MjModel.from_xml_path(str(ROOT / f"assets/piper_bot{variant}.xml"))
     body = {m.body(b).name: b for b in range(1, m.nbody)}
     # grinder_wrist and overhead_mount: bodies without a joint
     fixed_to = {n: m.body(m.body_parentid[b]).name for n, b in body.items() if n != "base" and not m.body_jntnum[b]}
@@ -262,10 +279,12 @@ def main():
                     visuals.append(((v @ rotation(m.geom_quat[g]).T + m.geom_pos[g]) @ r.T + p, f, rgba))
             boxes += [(p + r @ q, r @ s, size) for q, s, size in collision_boxes(m, c)]
         model = GRINDER if name == DRIVE else ARM
-        write_glb(MODELS / model / f"{name}.glb", visuals)
+        mesh = name + (variant if name == "base" else "")
+        if mesh != name or not variant:
+            write_glb(MODELS / model / f"{mesh}.glb", visuals)
         mass, com, i = merged_inertia(m, fixed)
         where = "" if name == "base" else f'\n      <pose relative_to="{m.joint(m.body_jntadr[b]).name}"/>'
-        visual = f'      <visual name="{name}_visual"><geometry><mesh><uri>{name}.glb</uri></mesh></geometry></visual>\n'
+        visual = f'      <visual name="{name}_visual"><geometry><mesh><uri>{mesh}.glb</uri></mesh></geometry></visual>\n'
         link = link_text(name, where, mass, com, i, visual, boxes)
         if name != DRIVE:
             links.append(link)
@@ -280,6 +299,8 @@ def main():
             parent = fixed_to[parent]
         if name == DRIVE:                # its own object: a bare link where it is mounted, and the drive
             frames.append(frame_text("grinder_mount", parent, pose(p, r)))
+            if variant:
+                continue
             mount = link_text("mount", "", 1e-3, np.zeros(3), 1e-8 * np.eye(3), "", [])
             write_sdf(GRINDER, mount + link + joint_text(m, j, "mount", name, pose(np.zeros(3), np.eye(3))))
             write_updates(m, GRINDER, [m.joint(j).name])
@@ -295,12 +316,43 @@ def main():
         frames.append(frame_text(name, on, pose(m.body_pos[b] + rb @ p, rb @ r)))
     # the planner wants exactly one frame of this name, on the last link
     frames.append(frame_text("flange", "gripper", pose(np.zeros(3), np.eye(3))))
-    write_sdf(ARM, "".join(links + joints + frames))
-    write_updates(m, ARM, names)
+    write_sdf(ARM, "".join(links + joints + frames), variant)
+    if not variant:
+        write_updates(m, ARM, names)
+    print(ARM + variant, names)
+
+
+def placed(name, at, frame=None):
+    """An object's pose, as text for an ObjectWorldUpdates file."""
+    a = f'frame {{ object_name: "{frame[0]}" frame_name: "{frame[1]}" }}' if frame else 'object { object_name: "root" }'
+    return f"""updates {{
+  update_transform {{
+    node_a {{ by_name {{ {a} }} }}
+    node_b {{ by_name {{ object {{ object_name: "{name}" }} }} }}
+    node_to_update {{ by_name {{ object {{ object_name: "{name}" }} }} }}
+    a_t_b {{
+      position {{ x: {at[0]:g} y: {at[1]:g} z: {at[2]:g} }}
+      orientation {{ x: 0 y: 0 z: 0 w: 1 }}
+    }}
+  }}
+}}
+"""
+
+
+def main():
+    write_arm()
+    write_arm("_d435")
     cube = np.array([(x, y, z) for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)])
-    write_glb(MODELS / "table/table.glb", [(cube * TABLE, BOX_FACES, TABLE_COLOUR)])
-    write_glb(MODELS / "post/post.glb", [(cube * POST, BOX_FACES, POST_COLOUR)])
-    print(MODELS, ARM, names, GRINDER, [n for n in (m.joint(j).name for j in range(m.njnt)) if n not in names])
+    for name, size, colour in ("table", TABLE, TABLE_COLOUR), ("post", POST, POST_COLOUR), ("pillar", PILLAR, PILLAR_COLOUR):
+        write_glb(MODELS / f"{name}/{name}.glb", [(cube * size, BOX_FACES, colour)])
+    (ROOT / "configs/d435.updates.pbtxt").write_text(
+        "# proto-file: intrinsic/world/public/proto/object_world_updates.proto\n"
+        "# proto-message: intrinsic_proto.world.ObjectWorldUpdates\n"
+        "# Written by tools/build_sdf.py; do not edit.\n"
+        "# On top of scene.updates.pbtxt: the D435's sensors at the arm's frame overhead_cam, and the pillars that\n"
+        "# tools/move/obstacles.py raises where it sees something, waiting under the table.\n"
+        + placed("overhead_d435", (0, 0, 0), (ARM, "overhead_cam"))
+        + "".join(placed(f"pillar_{k}", (0.1 + 0.06 * (k % 8), -0.12 + 0.06 * (k // 8), -0.35)) for k in range(PILLARS)))
 
 
 if __name__ == "__main__":

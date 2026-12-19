@@ -1,0 +1,228 @@
+<?xml version="1.0"?>
+<!-- Written by tools/build_sdf.py from assets/piper_bot_d435.xml; do not edit. Arm from TheRobotStudio/SO-ARM100, Apache-2.0. -->
+<sdf xmlns:intrinsic="https://intrinsic.ai/" version="1.9">
+  <model name="piper_arm">
+    <intrinsic:ik_solver>kinematic_chain</intrinsic:ik_solver>
+    <intrinsic:cartesian_limits>
+      <intrinsic:min_translational_position>-2 -2 -2</intrinsic:min_translational_position>
+      <intrinsic:max_translational_position>2 2 2</intrinsic:max_translational_position>
+    </intrinsic:cartesian_limits>
+    <link name="base_link">
+      <inertial>
+        <pose>0.00846075884 0.0802285137 0.209482855 0 -0 0</pose>
+        <mass>0.639</mass>
+        <inertia><ixx>0.0295853</ixx><ixy>0.000179161</ixy><ixz>-0.000341752</ixz><iyy>0.0277264</iyy><iyz>-0.00423586</iyz><izz>0.0023507</izz></inertia>
+      </inertial>
+      <visual name="base_visual"><geometry><mesh><uri>base_d435.glb</uri></mesh></geometry></visual>
+      <collision name="base_0">
+        <pose>0.012691265 0.001431552 0.049139401 -3.13353398 -1.47410839 -5.92991953e-16</pose>
+        <geometry><box><size>0.034167 0.047584 0.082823</size></box></geometry>
+      </collision>
+      <collision name="base_1">
+        <pose>0.0135562336 6.10902608e-06 0.0238086664 -1.5714258 -0.880258521 -0.000274383341</pose>
+        <geometry><box><size>0.084131 0.11167 0.11092</size></box></geometry>
+      </collision>
+      <collision name="base_2">
+        <pose>0.0263287285 -9.43065664e-09 0.04395866 1.54539502 -0 1.57079633</pose>
+        <geometry><box><size>0.0248 0.039276 0.046117</size></box></geometry>
+      </collision>
+      <collision name="base_3">
+        <pose>-0.0271826999 -0.000199441 0.0473999991 -1.57079633 -0 0</pose>
+        <geometry><box><size>0.0076 0.042 0.051</size></box></geometry>
+      </collision>
+      <collision name="base_4">
+        <pose>0.0239 0 -0.0038 0 -0 0</pose>
+        <geometry><box><size>0.0898 0.1592 0.0074</size></box></geometry>
+      </collision>
+      <collision name="base_5">
+        <pose>-0.00212 0.11605 -0.0019 0 -0 0</pose>
+        <geometry><box><size>0.0375 0.0731 0.011</size></box></geometry>
+      </collision>
+      <collision name="base_6">
+        <pose>-0.00217 0.11603 0.26565 0 -0 0</pose>
+        <geometry><box><size>0.0256 0.0368 0.5461</size></box></geometry>
+      </collision>
+      <collision name="base_7">
+        <pose>0.02258 0.11603 0.5387 0 -0 0</pose>
+        <geometry><box><size>0.0275 0.0552 0.036</size></box></geometry>
+      </collision>
+      <collision name="base_8">
+        <pose>0.0347263 0.115855 0.538241 0.40945428 -0.00654010294 -1.57079657</pose>
+        <geometry><box><size>0.09 0.025 0.02505</size></box></geometry>
+      </collision>
+      <collision name="base_9">
+        <pose>-0.00216999946 0.158713211 -0.00379999813 0 -0 0</pose>
+        <geometry><box><size>0.0237 0.0076536 0.0072</size></box></geometry>
+      </collision>
+    </link>
+    <link name="shoulder_link">
+      <pose relative_to="shoulder_pan"/>
+      <inertial>
+        <pose>-0.0307604 -1.66727e-05 -0.0252713 0 -0 0</pose>
+        <mass>0.100006</mass>
+        <inertia><ixx>8.3759e-05</ixx><ixy>7.55538e-08</ixy><ixz>-1.16342e-06</ixz><iyy>8.10403e-05</iyy><iyz>1.54657e-07</iyz><izz>2.39783e-05</izz></inertia>
+      </inertial>
+      <visual name="shoulder_visual"><geometry><mesh><uri>shoulder.glb</uri></mesh></geometry></visual>
+      <collision name="shoulder_0">
+        <pose>-0.0303992005 0.000163580959 -0.0416934285 3.11619134 -0 0</pose>
+        <geometry><box><size>0.0248 0.039276 0.046117</size></box></geometry>
+      </collision>
+      <collision name="shoulder_1">
+        <pose>-0.0317323571 0.00111730832 -0.0240004344 2.57418806 -1.5608941 -1.01091433</pose>
+        <geometry><box><size>0.028554 0.038124 0.055205</size></box></geometry>
+      </collision>
+      <collision name="shoulder_2">
+        <pose>-0.0207607775 0.000222436501 0.00518786579 0.358196589 0.00694423922 1.56971781</pose>
+        <geometry><box><size>0.046121 0.070616 0.098169</size></box></geometry>
+      </collision>
+    </link>
+    <link name="upper_arm_link">
+      <pose relative_to="shoulder_lift"/>
+      <inertial>
+        <pose>-0.0898471 -0.00838224 0.0184089 0 -0 0</pose>
+        <mass>0.103</mass>
+        <inertia><ixx>4.08002e-05</ixx><ixy>-1.97818e-05</ixy><ixz>-4.03649e-08</ixz><iyy>0.000147318</iyy><iyz>8.96283e-09</iyz><izz>0.000142487</izz></inertia>
+      </inertial>
+      <visual name="upper_arm_visual"><geometry><mesh><uri>upper_arm.glb</uri></mesh></geometry></visual>
+      <collision name="upper_arm_0">
+        <pose>-0.11257 -0.0154934285 0.01844134 -1.59619764 -0 3.14159265</pose>
+        <geometry><box><size>0.0248 0.039276 0.046117</size></box></geometry>
+      </collision>
+      <collision name="upper_arm_1">
+        <pose>-0.0591526461 -0.000324714814 0.0202069458 -1.57390543 -0.00152344232 -1.58609493</pose>
+        <geometry><box><size>0.026529 0.067413 0.14244</size></box></geometry>
+      </collision>
+    </link>
+    <link name="lower_arm_link">
+      <pose relative_to="elbow_flex"/>
+      <inertial>
+        <pose>-0.0980701 0.00324376 0.0182831 0 -0 0</pose>
+        <mass>0.104</mass>
+        <inertia><ixx>2.87438e-05</ixx><ixy>7.41152e-06</ixy><ixz>1.26407e-06</ixz><iyy>0.000159844</iyy><iyz>-4.89962e-08</iyz><izz>0.00014529</izz></inertia>
+      </inertial>
+      <visual name="lower_arm_visual"><geometry><mesh><uri>lower_arm.glb</uri></mesh></geometry></visual>
+      <collision name="lower_arm_0">
+        <pose>-0.0532938212 0.00012056068 0.0212551605 -1.610832 -0.000559274034 -1.54452904</pose>
+        <geometry><box><size>0.027052 0.065419 0.13269</size></box></geometry>
+      </collision>
+      <collision name="lower_arm_1">
+        <pose>-0.104699295 0.00330666617 0.0199113664 3.13476239 0.00645347737 -0.00771186472</pose>
+        <geometry><box><size>0.028541 0.037027 0.056488</size></box></geometry>
+      </collision>
+      <collision name="lower_arm_2">
+        <pose>-0.122393429 0.00519999955 0.01844134 -1.59619764 -0 1.57079633</pose>
+        <geometry><box><size>0.0248 0.039276 0.046117</size></box></geometry>
+      </collision>
+    </link>
+    <link name="wrist_link">
+      <pose relative_to="wrist_flex"/>
+      <inertial>
+        <pose>-0.000103312 -0.0386143 0.0281156 0 -0 0</pose>
+        <mass>0.079</mass>
+        <inertia><ixx>3.68263e-05</ixx><ixy>1.78931e-08</ixy><ixz>-5.28129e-08</ixz><iyy>2.5391e-05</iyy><iyz>3.64123e-06</iyz><izz>2.1e-05</izz></inertia>
+      </inertial>
+      <visual name="wrist_visual"><geometry><mesh><uri>wrist.glb</uri></mesh></geometry></visual>
+      <collision name="wrist_0">
+        <pose>2.81519005e-10 -0.0424051874 0.0303058935 2.95987133 -0 0</pose>
+        <geometry><box><size>0.0248 0.041489 0.050438</size></box></geometry>
+      </collision>
+      <collision name="wrist_1">
+        <pose>-0.00167686114 -0.0235004661 0.0255150712 -2.26280763 0.011752442 -0.0170319218</pose>
+        <geometry><box><size>0.03596 0.071575 0.094632</size></box></geometry>
+      </collision>
+    </link>
+    <link name="gripper_link">
+      <pose relative_to="wrist_roll"/>
+      <inertial>
+        <pose>0.00458021388 0.134450119 -0.0245083748 0 -0 0</pose>
+        <mass>0.587</mass>
+        <inertia><ixx>0.00304156</ixx><ixy>-0.000184247</ixy><ixz>-3.55207e-05</ixz><iyy>0.000840498</iyy><iyz>4.99269e-06</iyz><izz>0.00314578</izz></inertia>
+      </inertial>
+      <visual name="gripper_visual"><geometry><mesh><uri>gripper.glb</uri></mesh></geometry></visual>
+      <collision name="gripper_0">
+        <pose>0.00769342854 0.000358660041 -0.0233999995 -0.0254013091 1.57079633 0</pose>
+        <geometry><box><size>0.0248 0.039276 0.046117</size></box></geometry>
+      </collision>
+      <collision name="gripper_1">
+        <pose>-0.029 0.113281786 -0.025050294 3.14159265 -0 0</pose>
+        <geometry><box><size>0.024 0.189 0.116</size></box></geometry>
+      </collision>
+      <collision name="gripper_2">
+        <pose>0.0095 0.177781786 -0.023550294 3.14159265 -0 0</pose>
+        <geometry><box><size>0.101 0.06 0.119</size></box></geometry>
+      </collision>
+      <collision name="gripper_3">
+        <pose>0.02 0.162781786 -0.023050294 3.14159265 -0 0</pose>
+        <geometry><box><size>0.068 0.09 0.068</size></box></geometry>
+      </collision>
+      <collision name="gripper_4">
+        <pose>-0.049 0.210781786 -0.044050294 3.14159265 -0 0</pose>
+        <geometry><box><size>0.072 0.063 0.046</size></box></geometry>
+      </collision>
+      <collision name="gripper_5">
+        <pose>-0.00550571695 0.0588608884 -0.0234002937 3.14159265 -0 0</pose>
+        <geometry><box><size>0.070989 0.17372 0.11</size></box></geometry>
+      </collision>
+    </link>
+    <joint name="shoulder_pan" type="revolute">
+      <pose relative_to="base_link">0.0388353 -8.97657e-09 0.0624 3.14159265 -0 3.14159265</pose>
+      <parent>base_link</parent>
+      <child>shoulder_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1.91986</lower><upper>1.91986</upper><effort>2.94</effort><velocity>4.7</velocity></limit>
+      </axis>
+    </joint>
+    <joint name="shoulder_lift" type="revolute">
+      <pose relative_to="shoulder_link">-0.0303992 -0.0182778 -0.0542 -1.57079633 -1.57079633 0</pose>
+      <parent>shoulder_link</parent>
+      <child>upper_arm_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1.74533</lower><upper>1.74533</upper><effort>2.94</effort><velocity>4.7</velocity></limit>
+      </axis>
+    </joint>
+    <joint name="elbow_flex" type="revolute">
+      <pose relative_to="upper_arm_link">-0.11257 -0.028 0 0 -0 1.57079633</pose>
+      <parent>upper_arm_link</parent>
+      <child>lower_arm_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1.69</lower><upper>1.69</upper><effort>2.94</effort><velocity>4.7</velocity></limit>
+      </axis>
+    </joint>
+    <joint name="wrist_flex" type="revolute">
+      <pose relative_to="lower_arm_link">-0.1349 0.0052 0 0 0 -1.57079633</pose>
+      <parent>lower_arm_link</parent>
+      <child>wrist_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1.65806</lower><upper>1.65806</upper><effort>2.94</effort><velocity>4.7</velocity></limit>
+      </axis>
+    </joint>
+    <joint name="wrist_roll" type="revolute">
+      <pose relative_to="wrist_link">0 -0.0611 0.0181 1.57079633 0.0486795149 3.14159265</pose>
+      <parent>wrist_link</parent>
+      <child>gripper_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-2.74385</lower><upper>2.84121</upper><effort>2.94</effort><velocity>4.7</velocity></limit>
+      </axis>
+    </joint>
+    <frame name="grinder_mount" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
+      <pose>0.02 0.018561786 -0.023400294 3.14159265 -0 0</pose>
+    </frame>
+    <frame name="outlet" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
+      <pose>0.02 0.207761786 -0.023400294 -1.57079633 -0 0</pose>
+    </frame>
+    <frame name="wrist_cam" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
+      <pose>-0.046876 0.233547786 -0.044050294 1.57079633 -0 2.53072795</pose>
+    </frame>
+    <frame name="overhead_cam" attached_to="base_link" intrinsic:create_attachment_entity="true">
+      <pose>0.0380007 0.133305 0.530581 -2.73213837 -0.00654010294 -1.57079657</pose>
+    </frame>
+    <frame name="flange" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
+      <pose>0 0 0 0 -0 0</pose>
+    </frame>
+  </model>
+</sdf>

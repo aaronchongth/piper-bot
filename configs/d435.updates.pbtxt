@@ -1,0 +1,456 @@
+# proto-file: intrinsic/world/public/proto/object_world_updates.proto
+# proto-message: intrinsic_proto.world.ObjectWorldUpdates
+# Written by tools/build_sdf.py; do not edit.
+# On top of scene.updates.pbtxt: the D435's sensors at the arm's frame overhead_cam, and the pillars that
+# tools/move/obstacles.py raises where it sees something, waiting under the table.
+updates {
+  update_transform {
+    node_a { by_name { frame { object_name: "piper_arm" frame_name: "overhead_cam" } } }
+    node_b { by_name { object { object_name: "overhead_d435" } } }
+    node_to_update { by_name { object { object_name: "overhead_d435" } } }
+    a_t_b {
+      position { x: 0 y: 0 z: 0 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_0" } } }
+    node_to_update { by_name { object { object_name: "pillar_0" } } }
+    a_t_b {
+      position { x: 0.1 y: -0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_1" } } }
+    node_to_update { by_name { object { object_name: "pillar_1" } } }
+    a_t_b {
+      position { x: 0.16 y: -0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_2" } } }
+    node_to_update { by_name { object { object_name: "pillar_2" } } }
+    a_t_b {
+      position { x: 0.22 y: -0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_3" } } }
+    node_to_update { by_name { object { object_name: "pillar_3" } } }
+    a_t_b {
+      position { x: 0.28 y: -0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_4" } } }
+    node_to_update { by_name { object { object_name: "pillar_4" } } }
+    a_t_b {
+      position { x: 0.34 y: -0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_5" } } }
+    node_to_update { by_name { object { object_name: "pillar_5" } } }
+    a_t_b {
+      position { x: 0.4 y: -0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_6" } } }
+    node_to_update { by_name { object { object_name: "pillar_6" } } }
+    a_t_b {
+      position { x: 0.46 y: -0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_7" } } }
+    node_to_update { by_name { object { object_name: "pillar_7" } } }
+    a_t_b {
+      position { x: 0.52 y: -0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_8" } } }
+    node_to_update { by_name { object { object_name: "pillar_8" } } }
+    a_t_b {
+      position { x: 0.1 y: -0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_9" } } }
+    node_to_update { by_name { object { object_name: "pillar_9" } } }
+    a_t_b {
+      position { x: 0.16 y: -0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_10" } } }
+    node_to_update { by_name { object { object_name: "pillar_10" } } }
+    a_t_b {
+      position { x: 0.22 y: -0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_11" } } }
+    node_to_update { by_name { object { object_name: "pillar_11" } } }
+    a_t_b {
+      position { x: 0.28 y: -0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_12" } } }
+    node_to_update { by_name { object { object_name: "pillar_12" } } }
+    a_t_b {
+      position { x: 0.34 y: -0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_13" } } }
+    node_to_update { by_name { object { object_name: "pillar_13" } } }
+    a_t_b {
+      position { x: 0.4 y: -0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_14" } } }
+    node_to_update { by_name { object { object_name: "pillar_14" } } }
+    a_t_b {
+      position { x: 0.46 y: -0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_15" } } }
+    node_to_update { by_name { object { object_name: "pillar_15" } } }
+    a_t_b {
+      position { x: 0.52 y: -0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_16" } } }
+    node_to_update { by_name { object { object_name: "pillar_16" } } }
+    a_t_b {
+      position { x: 0.1 y: 0 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_17" } } }
+    node_to_update { by_name { object { object_name: "pillar_17" } } }
+    a_t_b {
+      position { x: 0.16 y: 0 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_18" } } }
+    node_to_update { by_name { object { object_name: "pillar_18" } } }
+    a_t_b {
+      position { x: 0.22 y: 0 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_19" } } }
+    node_to_update { by_name { object { object_name: "pillar_19" } } }
+    a_t_b {
+      position { x: 0.28 y: 0 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_20" } } }
+    node_to_update { by_name { object { object_name: "pillar_20" } } }
+    a_t_b {
+      position { x: 0.34 y: 0 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_21" } } }
+    node_to_update { by_name { object { object_name: "pillar_21" } } }
+    a_t_b {
+      position { x: 0.4 y: 0 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_22" } } }
+    node_to_update { by_name { object { object_name: "pillar_22" } } }
+    a_t_b {
+      position { x: 0.46 y: 0 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_23" } } }
+    node_to_update { by_name { object { object_name: "pillar_23" } } }
+    a_t_b {
+      position { x: 0.52 y: 0 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_24" } } }
+    node_to_update { by_name { object { object_name: "pillar_24" } } }
+    a_t_b {
+      position { x: 0.1 y: 0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_25" } } }
+    node_to_update { by_name { object { object_name: "pillar_25" } } }
+    a_t_b {
+      position { x: 0.16 y: 0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_26" } } }
+    node_to_update { by_name { object { object_name: "pillar_26" } } }
+    a_t_b {
+      position { x: 0.22 y: 0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_27" } } }
+    node_to_update { by_name { object { object_name: "pillar_27" } } }
+    a_t_b {
+      position { x: 0.28 y: 0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_28" } } }
+    node_to_update { by_name { object { object_name: "pillar_28" } } }
+    a_t_b {
+      position { x: 0.34 y: 0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_29" } } }
+    node_to_update { by_name { object { object_name: "pillar_29" } } }
+    a_t_b {
+      position { x: 0.4 y: 0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_30" } } }
+    node_to_update { by_name { object { object_name: "pillar_30" } } }
+    a_t_b {
+      position { x: 0.46 y: 0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_31" } } }
+    node_to_update { by_name { object { object_name: "pillar_31" } } }
+    a_t_b {
+      position { x: 0.52 y: 0.06 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_32" } } }
+    node_to_update { by_name { object { object_name: "pillar_32" } } }
+    a_t_b {
+      position { x: 0.1 y: 0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_33" } } }
+    node_to_update { by_name { object { object_name: "pillar_33" } } }
+    a_t_b {
+      position { x: 0.16 y: 0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_34" } } }
+    node_to_update { by_name { object { object_name: "pillar_34" } } }
+    a_t_b {
+      position { x: 0.22 y: 0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_35" } } }
+    node_to_update { by_name { object { object_name: "pillar_35" } } }
+    a_t_b {
+      position { x: 0.28 y: 0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_36" } } }
+    node_to_update { by_name { object { object_name: "pillar_36" } } }
+    a_t_b {
+      position { x: 0.34 y: 0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_37" } } }
+    node_to_update { by_name { object { object_name: "pillar_37" } } }
+    a_t_b {
+      position { x: 0.4 y: 0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_38" } } }
+    node_to_update { by_name { object { object_name: "pillar_38" } } }
+    a_t_b {
+      position { x: 0.46 y: 0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "pillar_39" } } }
+    node_to_update { by_name { object { object_name: "pillar_39" } } }
+    a_t_b {
+      position { x: 0.52 y: 0.12 z: -0.35 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
