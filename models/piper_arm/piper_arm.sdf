@@ -160,27 +160,6 @@
         <geometry><box><size>0.070989 0.052 0.0794</size></box></geometry>
       </collision>
     </link>
-    <link name="grinder_drive_link">
-      <pose relative_to="gripper"/>
-      <inertial>
-        <pose>0 -0.03772 0 0 -0 0</pose>
-        <mass>0.17</mass>
-        <inertia><ixx>0.000158554</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000182214</iyy><iyz>0</iyz><izz>0.000158554</izz></inertia>
-      </inertial>
-      <visual name="grinder_drive_visual"><geometry><mesh><uri>grinder_drive.glb</uri></mesh></geometry></visual>
-      <collision name="grinder_drive_0">
-        <pose>0 -0.03772 0 -1.57079633 -0 0</pose>
-        <geometry><box><size>0.0926 0.0926 0.069</size></box></geometry>
-      </collision>
-      <collision name="grinder_drive_1">
-        <pose>-0.000103045509 -0.000200000006 2.48385692e-05 0 -0 0</pose>
-        <geometry><box><size>0.019794 0.0004 0.019944</size></box></geometry>
-      </collision>
-      <collision name="grinder_drive_2">
-        <pose>0 -0.103141807 0 0 -0 0</pose>
-        <geometry><box><size>0.066 0.057716 0.066</size></box></geometry>
-      </collision>
-    </link>
     <joint name="shoulder_pan" type="revolute">
       <pose relative_to="base_link">0.0388353 -8.97657e-09 0.0624 3.14159265 -0 3.14159265</pose>
       <parent>base_link</parent>
@@ -226,15 +205,9 @@
         <limit><lower>-2.74385</lower><upper>2.84121</upper><effort>2.94</effort><velocity>4.7</velocity></limit>
       </axis>
     </joint>
-    <joint name="gripper" type="revolute">
-      <pose relative_to="gripper_link">0.02 0.018561786 -0.023400294 3.14159265 -0 0</pose>
-      <parent>gripper_link</parent>
-      <child>grinder_drive_link</child>
-      <axis>
-        <xyz>0 1 0</xyz>
-        <limit><lower>-1.12824</lower><upper>1.12824</upper><effort>2.94</effort><velocity>4.7</velocity></limit>
-      </axis>
-    </joint>
+    <frame name="grinder_mount" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
+      <pose>0.02 0.018561786 -0.023400294 3.14159265 -0 0</pose>
+    </frame>
     <frame name="outlet" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
       <pose>0.02 0.207761786 -0.023400294 -1.57079633 -0 0</pose>
     </frame>
@@ -243,6 +216,9 @@
     </frame>
     <frame name="overhead_cam" attached_to="base_link" intrinsic:create_attachment_entity="true">
       <pose>0.0316169 0.11603 0.533758 -2.70526041 -0 -1.57079633</pose>
+    </frame>
+    <frame name="flange" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
+      <pose>0 0 0 0 -0 0</pose>
     </frame>
   </model>
 </sdf>

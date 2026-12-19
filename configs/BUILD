@@ -1,1 +1,1 @@
-exports_files(glob(["*.textproto", "*.rviz"]))
+exports_files(glob(["*.pbtxt", "*.textproto", "*.rviz"]))

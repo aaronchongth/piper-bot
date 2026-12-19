@@ -6,7 +6,7 @@ gripper motor turns it. When the wrist camera sees a red cube, it grinds. A seco
 ![The arm at staging and at rest](docs/arm.png)
 
 How it is put together, the frames and the model: [docs/assembly.md](docs/assembly.md).
-Simulating and jogging it with Intrinsic Core's ICON and Gazebo: [docs/intrinsic.md](docs/intrinsic.md).
+Simulating, jogging and moving it with Intrinsic Core's ICON and Gazebo: [docs/intrinsic.md](docs/intrinsic.md).
 
 ## Set up a machine
 

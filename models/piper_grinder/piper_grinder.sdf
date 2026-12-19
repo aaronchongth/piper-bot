@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!-- Written by tools/build_sdf.py from assets/piper_bot.xml; do not edit. Arm from TheRobotStudio/SO-ARM100, Apache-2.0. -->
+<sdf xmlns:intrinsic="https://intrinsic.ai/" version="1.9">
+  <model name="piper_grinder">
+    <intrinsic:ik_solver>kinematic_chain</intrinsic:ik_solver>
+    <intrinsic:cartesian_limits>
+      <intrinsic:min_translational_position>-2 -2 -2</intrinsic:min_translational_position>
+      <intrinsic:max_translational_position>2 2 2</intrinsic:max_translational_position>
+    </intrinsic:cartesian_limits>
+    <link name="mount_link">
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.001</mass>
+        <inertia><ixx>1e-08</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-08</iyy><iyz>0</iyz><izz>1e-08</izz></inertia>
+      </inertial>
+    </link>
+    <link name="grinder_drive_link">
+      <pose relative_to="gripper"/>
+      <inertial>
+        <pose>0 -0.03772 0 0 -0 0</pose>
+        <mass>0.17</mass>
+        <inertia><ixx>0.000158554</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000182214</iyy><iyz>0</iyz><izz>0.000158554</izz></inertia>
+      </inertial>
+      <visual name="grinder_drive_visual"><geometry><mesh><uri>grinder_drive.glb</uri></mesh></geometry></visual>
+      <collision name="grinder_drive_0">
+        <pose>0 -0.03772 0 -1.57079633 -0 0</pose>
+        <geometry><box><size>0.0926 0.0926 0.069</size></box></geometry>
+      </collision>
+      <collision name="grinder_drive_1">
+        <pose>-0.000103045509 -0.000200000006 2.48385692e-05 0 -0 0</pose>
+        <geometry><box><size>0.019794 0.0004 0.019944</size></box></geometry>
+      </collision>
+      <collision name="grinder_drive_2">
+        <pose>0 -0.103141807 0 0 -0 0</pose>
+        <geometry><box><size>0.066 0.057716 0.066</size></box></geometry>
+      </collision>
+    </link>
+    <joint name="gripper" type="revolute">
+      <pose relative_to="mount_link">0 0 0 0 -0 0</pose>
+      <parent>mount_link</parent>
+      <child>grinder_drive_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-1.12824</lower><upper>1.12824</upper><effort>2.94</effort><velocity>4.7</velocity></limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

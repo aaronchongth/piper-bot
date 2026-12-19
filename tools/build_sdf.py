@@ -1,6 +1,10 @@
-"""Write models/piper_arm (SDF, meshes, limits, poses) from assets/piper_bot.xml, for Intrinsic Core.
+"""Write models/piper_arm and models/piper_grinder (SDF, meshes, limits, poses) from assets/piper_bot.xml, for
+Intrinsic Core. Also the meshes of models/table and models/post.
 
     uv run python tools/build_sdf.py
+
+The grinder's drive is an object of its own, so that ICON has a five-joint arm, which can be planned for without
+turning the grinder. configs/scene.updates.pbtxt puts it on the arm's frame `grinder_mount`.
 
 The MuJoCo model stays the source: run tools/build_assembly.py first if a part or a pose changed.
 Each link gets one GLB (RViz draws mesh visuals only) and box collisions fitted to its parts. Links are
@@ -15,13 +19,21 @@ import mujoco
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "models/piper_arm"
+MODELS = ROOT / "models"
+ARM, GRINDER = "piper_arm", "piper_grinder"
+DRIVE = "grinder_drive"              # the body that is the grinder object
+TABLE = (1.2, 1.2, 0.02)             # m, as in models/table/table.sdf
+TABLE_COLOUR = (.10, .30, .55, 1)    # one plain colour, so that whatever lies on it stands out
 VISUAL, COVER = 2, 3                 # geom groups in piper_bot.xml
 CELL = 0.0008                        # visual meshes are merged on this grid, m
 EFFORT = 2.94                        # STS3215 12 V stall torque, N m
 MARGIN = math.radians(1)             # application limits stay this far inside the joint's range
+POST = (0.04, 0.04, 0.16)            # m, as in models/post/post.sdf
+POST_COLOUR = (.85, .20, .10, 1)
 START = "staging"                    # where the simulated arm starts: clear of the table
 G = mujoco.mjtGeom
+BOX_FACES = np.array([(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1),
+                      (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)])
 
 
 def simplify(v, f):
@@ -57,8 +69,7 @@ def triangles(m, g):
         return simplify(m.mesh_vert[a:a + n].astype(float), m.mesh_face[b:b + k])
     if kind == G.mjGEOM_BOX:
         v = np.array([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]) * s
-        return v, np.array([(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1),
-                            (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)])
+        return v, BOX_FACES
     if kind == G.mjGEOM_CYLINDER:
         return lathe([(0, -s[1]), (s[0], -s[1]), (s[0], s[1]), (0, s[1])])
     arc = np.linspace(-math.pi / 2, math.pi / 2, 17)
@@ -153,13 +164,89 @@ def joint_block(name, joints, value):
     return "".join(f'    {name} {{\n      key: "{j}"\n      value{value(j)}\n    }}\n' for j in joints)
 
 
+def link_text(name, where, mass, com, i, visual, boxes):
+    return (f"""    <link name="{name}_link">{where}
+      <inertial>
+        <pose>{pose(com, np.eye(3))}</pose>
+        <mass>{mass:.6g}</mass>
+        <inertia><ixx>{i[0, 0]:.6g}</ixx><ixy>{i[0, 1]:.6g}</ixy><ixz>{i[0, 2]:.6g}</ixz><iyy>{i[1, 1]:.6g}</iyy><iyz>{i[1, 2]:.6g}</iyz><izz>{i[2, 2]:.6g}</izz></inertia>
+      </inertial>
+{visual}""" + "".join(f"""      <collision name="{name}_{k}">
+        <pose>{pose(p, r)}</pose>
+        <geometry><box><size>{s[0]:.5g} {s[1]:.5g} {s[2]:.5g}</size></box></geometry>
+      </collision>
+""" for k, (p, r, s) in enumerate(boxes)) + "    </link>\n")
+
+
+def joint_text(m, j, parent, child, where):
+    lo, hi = m.jnt_range[j]
+    return f"""    <joint name="{m.joint(j).name}" type="revolute">
+      <pose relative_to="{parent}_link">{where}</pose>
+      <parent>{parent}_link</parent>
+      <child>{child}_link</child>
+      <axis>
+        <xyz>{" ".join(f"{x:g}" for x in m.jnt_axis[j])}</xyz>
+        <limit><lower>{lo:.6g}</lower><upper>{hi:.6g}</upper><effort>{EFFORT}</effort><velocity>4.7</velocity></limit>
+      </axis>
+    </joint>
+"""
+
+
+def frame_text(name, link, where):
+    return f"""    <frame name="{name}" attached_to="{link}_link" intrinsic:create_attachment_entity="true">
+      <pose>{where}</pose>
+    </frame>
+"""
+
+
+def write_sdf(name, content):
+    (MODELS / name / f"{name}.sdf").write_text(f"""<?xml version="1.0"?>
+<!-- Written by tools/build_sdf.py from assets/piper_bot.xml; do not edit. Arm from TheRobotStudio/SO-ARM100, Apache-2.0. -->
+<sdf xmlns:intrinsic="https://intrinsic.ai/" version="1.9">
+  <model name="{name}">
+    <intrinsic:ik_solver>kinematic_chain</intrinsic:ik_solver>
+    <intrinsic:cartesian_limits>
+      <intrinsic:min_translational_position>-2 -2 -2</intrinsic:min_translational_position>
+      <intrinsic:max_translational_position>2 2 2</intrinsic:max_translational_position>
+    </intrinsic:cartesian_limits>
+{content}  </model>
+</sdf>
+""")
+
+
+def write_updates(m, name, joints):
+    """Limits and named poses of one object's joints."""
+    span = {n: m.joint(n).range for n in joints}
+    keys = {m.key(k).name: {n: float(np.clip(m.key_qpos[k][m.joint(n).qposadr[0]], span[n][0] + 2 * MARGIN, span[n][1] - 2 * MARGIN))
+                            for n in joints} for k in range(m.nkey)}
+
+    def limit(margin, vel, acc, jerk):
+        return lambda n: (f" {{\n        min_position: {span[n][0] + margin:.5f}\n        max_position: {span[n][1] - margin:.5f}\n"
+                          f"        max_velocity: {vel}\n        max_acceleration: {acc}\n        max_jerk: {jerk}\n"
+                          f"        max_effort: {EFFORT}\n      }}")
+    header = ("# proto-file: intrinsic/scene/proto/v1/scene_object_updates.proto\n"
+              "# proto-message: intrinsic_proto.scene_object.v1.SceneObjectUpdates\n"
+              "# Written by tools/build_sdf.py; do not edit.\n")
+    (MODELS / name / "limits.updates.pbtxt").write_text(
+        header + "# Positions are the SO-101's. System velocity, acceleration and jerk are for simulation, not measured.\n"
+        "updates {\n  update_joints {\n"
+        + joint_block("joint_positions", joints, lambda n: f": {keys[START][n]:.5f}")
+        + joint_block("joint_system_limits", joints, limit(0, 4, 20, 5000))
+        + joint_block("joint_application_limits", joints, limit(MARGIN, 1, 5, 2000)) + "  }\n}\n")
+    (MODELS / name / "poses.updates.pbtxt").write_text(
+        header + "# The poses of assets/poses.json, moved inside the joint limits where needed.\n"
+        "updates {\n  set_named_configurations {\n"
+        + "".join(f'    named_configurations_to_set {{\n      name: "{k}"\n'
+                  + "".join(f'      joint_positions {{ key: "{n}" value: {v:.5f} }}\n' for n, v in q.items()) + "    }\n"
+                  for k, q in keys.items()) + "  }\n}\n")
+
+
 def main():
     m = mujoco.MjModel.from_xml_path(str(ROOT / "assets/piper_bot.xml"))
-    OUT.mkdir(parents=True, exist_ok=True)
     body = {m.body(b).name: b for b in range(1, m.nbody)}
     # grinder_wrist and overhead_mount: bodies without a joint
     fixed_to = {n: m.body(m.body_parentid[b]).name for n, b in body.items() if n != "base" and not m.body_jntnum[b]}
-    links, joints = [], []
+    links, joints, frames, names = [], [], [], []
     for name, b in body.items():
         if name in fixed_to:             # drawn and weighed as part of the body it is screwed to
             continue
@@ -174,21 +261,14 @@ def main():
                     rgba = m.mat_rgba[mat] if mat >= 0 else m.geom_rgba[g]
                     visuals.append(((v @ rotation(m.geom_quat[g]).T + m.geom_pos[g]) @ r.T + p, f, rgba))
             boxes += [(p + r @ q, r @ s, size) for q, s, size in collision_boxes(m, c)]
-        write_glb(OUT / f"{name}.glb", visuals)
+        model = GRINDER if name == DRIVE else ARM
+        write_glb(MODELS / model / f"{name}.glb", visuals)
         mass, com, i = merged_inertia(m, fixed)
         where = "" if name == "base" else f'\n      <pose relative_to="{m.joint(m.body_jntadr[b]).name}"/>'
-        links.append(f"""    <link name="{name}_link">{where}
-      <inertial>
-        <pose>{pose(com, np.eye(3))}</pose>
-        <mass>{mass:.6g}</mass>
-        <inertia><ixx>{i[0, 0]:.6g}</ixx><ixy>{i[0, 1]:.6g}</ixy><ixz>{i[0, 2]:.6g}</ixz><iyy>{i[1, 1]:.6g}</iyy><iyz>{i[1, 2]:.6g}</iyz><izz>{i[2, 2]:.6g}</izz></inertia>
-      </inertial>
-      <visual name="{name}_visual"><geometry><mesh><uri>{name}.glb</uri></mesh></geometry></visual>
-""" + "".join(f"""      <collision name="{name}_{k}">
-        <pose>{pose(p, r)}</pose>
-        <geometry><box><size>{s[0]:.5g} {s[1]:.5g} {s[2]:.5g}</size></box></geometry>
-      </collision>
-""" for k, (p, r, s) in enumerate(boxes)) + "    </link>\n")
+        visual = f'      <visual name="{name}_visual"><geometry><mesh><uri>{name}.glb</uri></mesh></geometry></visual>\n'
+        link = link_text(name, where, mass, com, i, visual, boxes)
+        if name != DRIVE:
+            links.append(link)
         if name == "base":
             continue
         j = m.body_jntadr[b]
@@ -198,66 +278,29 @@ def main():
             w = body[parent]
             p, r = m.body_pos[w] + rotation(m.body_quat[w]) @ p, rotation(m.body_quat[w]) @ r
             parent = fixed_to[parent]
-        lo, hi = m.jnt_range[j]
-        joints.append(f"""    <joint name="{m.joint(j).name}" type="revolute">
-      <pose relative_to="{parent}_link">{pose(p, r)}</pose>
-      <parent>{parent}_link</parent>
-      <child>{name}_link</child>
-      <axis>
-        <xyz>{" ".join(f"{x:g}" for x in m.jnt_axis[j])}</xyz>
-        <limit><lower>{lo:.6g}</lower><upper>{hi:.6g}</upper><effort>{EFFORT}</effort><velocity>4.7</velocity></limit>
-      </axis>
-    </joint>
-""")
+        if name == DRIVE:                # its own object: a bare link where it is mounted, and the drive
+            frames.append(frame_text("grinder_mount", parent, pose(p, r)))
+            mount = link_text("mount", "", 1e-3, np.zeros(3), 1e-8 * np.eye(3), "", [])
+            write_sdf(GRINDER, mount + link + joint_text(m, j, "mount", name, pose(np.zeros(3), np.eye(3))))
+            write_updates(m, GRINDER, [m.joint(j).name])
+            continue
+        joints.append(joint_text(m, j, parent, name, pose(p, r)))
+        names.append(m.joint(j).name)
     # z points out of the grinder and out of the cameras; a camera's x is right and y down in its picture
     flip = np.diag([1, -1, -1])
-    frames = []
     for name, b, p, r in [("outlet", m.site("outlet").bodyid[0], m.site("outlet").pos, rotation(m.site("outlet").quat))] + [
             (m.camera(c).name, m.cam_bodyid[c], m.cam_pos[c], rotation(m.cam_quat[c]) @ flip) for c in range(m.ncam)]:
         on = fixed_to[m.body(b).name]
         rb = rotation(m.body_quat[b])
-        frames.append(f"""    <frame name="{name}" attached_to="{on}_link" intrinsic:create_attachment_entity="true">
-      <pose>{pose(m.body_pos[b] + rb @ p, rb @ r)}</pose>
-    </frame>
-""")
-    (OUT / "piper_arm.sdf").write_text(f"""<?xml version="1.0"?>
-<!-- Written by tools/build_sdf.py from assets/piper_bot.xml; do not edit. Arm from TheRobotStudio/SO-ARM100, Apache-2.0. -->
-<sdf xmlns:intrinsic="https://intrinsic.ai/" version="1.9">
-  <model name="piper_arm">
-    <intrinsic:ik_solver>kinematic_chain</intrinsic:ik_solver>
-    <intrinsic:cartesian_limits>
-      <intrinsic:min_translational_position>-2 -2 -2</intrinsic:min_translational_position>
-      <intrinsic:max_translational_position>2 2 2</intrinsic:max_translational_position>
-    </intrinsic:cartesian_limits>
-{"".join(links)}{"".join(joints)}{"".join(frames)}  </model>
-</sdf>
-""")
-
-    names = [m.joint(j).name for j in range(m.njnt)]
-    span = {n: m.jnt_range[k] for k, n in enumerate(names)}
-    keys = {m.key(k).name: {n: float(np.clip(m.key_qpos[k][i], span[n][0] + 2 * MARGIN, span[n][1] - 2 * MARGIN))
-                            for i, n in enumerate(names)} for k in range(m.nkey)}
-
-    def limit(margin, vel, acc, jerk):
-        return lambda n: (f" {{\n        min_position: {span[n][0] + margin:.5f}\n        max_position: {span[n][1] - margin:.5f}\n"
-                          f"        max_velocity: {vel}\n        max_acceleration: {acc}\n        max_jerk: {jerk}\n"
-                          f"        max_effort: {EFFORT}\n      }}")
-    header = ("# proto-file: intrinsic/scene/proto/v1/scene_object_updates.proto\n"
-              "# proto-message: intrinsic_proto.scene_object.v1.SceneObjectUpdates\n"
-              "# Written by tools/build_sdf.py; do not edit.\n")
-    (OUT / "limits.updates.pbtxt").write_text(
-        header + "# Positions are the SO-101's. System velocity, acceleration and jerk are for simulation, not measured.\n"
-        "updates {\n  update_joints {\n"
-        + joint_block("joint_positions", names, lambda n: f": {keys[START][n]:.5f}")
-        + joint_block("joint_system_limits", names, limit(0, 4, 20, 5000))
-        + joint_block("joint_application_limits", names, limit(MARGIN, 1, 5, 2000)) + "  }\n}\n")
-    (OUT / "poses.updates.pbtxt").write_text(
-        header + "# The poses of assets/poses.json, moved inside the joint limits where needed.\n"
-        "updates {\n  set_named_configurations {\n"
-        + "".join(f'    named_configurations_to_set {{\n      name: "{k}"\n'
-                  + "".join(f'      joint_positions {{ key: "{n}" value: {v:.5f} }}\n' for n, v in q.items()) + "    }\n"
-                  for k, q in keys.items()) + "  }\n}\n")
-    print(OUT, "links", len(links), "joints", names)
+        frames.append(frame_text(name, on, pose(m.body_pos[b] + rb @ p, rb @ r)))
+    # the planner wants exactly one frame of this name, on the last link
+    frames.append(frame_text("flange", "gripper", pose(np.zeros(3), np.eye(3))))
+    write_sdf(ARM, "".join(links + joints + frames))
+    write_updates(m, ARM, names)
+    cube = np.array([(x, y, z) for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)])
+    write_glb(MODELS / "table/table.glb", [(cube * TABLE, BOX_FACES, TABLE_COLOUR)])
+    write_glb(MODELS / "post/post.glb", [(cube * POST, BOX_FACES, POST_COLOUR)])
+    print(MODELS, ARM, names, GRINDER, [n for n in (m.joint(j).name for j in range(m.njnt)) if n not in names])
 
 
 if __name__ == "__main__":

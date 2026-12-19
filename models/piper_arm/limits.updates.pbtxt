@@ -24,10 +24,6 @@ updates {
       key: "wrist_roll"
       value: 1.61495
     }
-    joint_positions {
-      key: "gripper"
-      value: 0.00000
-    }
     joint_system_limits {
       key: "shoulder_pan"
       value {
@@ -83,17 +79,6 @@ updates {
         max_effort: 2.94
       }
     }
-    joint_system_limits {
-      key: "gripper"
-      value {
-        min_position: -1.12824
-        max_position: 1.12824
-        max_velocity: 4
-        max_acceleration: 20
-        max_jerk: 5000
-        max_effort: 2.94
-      }
-    }
     joint_application_limits {
       key: "shoulder_pan"
       value {
@@ -143,17 +128,6 @@ updates {
       value {
         min_position: -2.72640
         max_position: 2.82376
-        max_velocity: 1
-        max_acceleration: 5
-        max_jerk: 2000
-        max_effort: 2.94
-      }
-    }
-    joint_application_limits {
-      key: "gripper"
-      value {
-        min_position: -1.11079
-        max_position: 1.11079
         max_velocity: 1
         max_acceleration: 5
         max_jerk: 2000

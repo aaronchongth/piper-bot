@@ -1,0 +1,16 @@
+# proto-file: intrinsic/assets/services/proto/service_manifest.proto
+# proto-message: intrinsic_proto.services.ServiceManifest
+
+metadata {
+  id {
+    name: "piper_grinder_service"
+    package: "com.piperbot"
+  }
+  vendor {
+    display_name: "piper-bot"
+  }
+  display_name: "piper-bot grinder hardware module (simulation)"
+  documentation {
+    description: "Simulation-only ICON hardware module for the piper-bot grinder."
+  }
+}

@@ -1,0 +1,25 @@
+# proto-file: google/protobuf/any.proto
+# proto-message: google.protobuf.Any
+
+# The bridge bundle's default config without its UR arm's joint names and its camera and force-torque topics.
+# The bridge publishes one ICON part on /joint_states, arm or grinder, and which one can change when it restarts. So no
+# override_joint_names: the default names, arm_joint_0 or grinder_joint_0, say which part it is.
+[type.googleapis.com/intrinsic.FlowstateRosBridgeConfig]: {
+  executive_service_address: "istio-ingressgateway.app-ingress.svc.cluster.local:80"
+  skill_registry_address: "istio-ingressgateway.app-ingress.svc.cluster.local:80"
+  solution_service_address: "istio-ingressgateway.app-ingress.svc.cluster.local:80"
+  world_service_address: "istio-ingressgateway.app-ingress.svc.cluster.local:80"
+  geometry_service_address: "istio-ingressgateway.app-ingress.svc.cluster.local:80"
+  flowstate_zenoh_router_address: "tcp/zenoh-router.app-intrinsic-base.svc.cluster.local:7447"
+  external_zenoh_router_address: "tcp/zenoh-router.app-intrinsic-base.svc.cluster.local:7447"
+  bridge_plugins: "flowstate_ros_bridge::WorldBridge"
+  bridge_plugins: "flowstate_ros_bridge::ExecutiveBridge"
+  executive_deadline_seconds: 5
+  executive_update_rate_millis: 1000
+  sensors {
+    enable_robot_joint_state_topic: true
+    robot_joint_state_topic: "/joint_states"
+    force_torque_topic: "/fts_broadcaster/wrench"    # not enabled, but it must have a name
+    robot_controller_instance: "icon"
+  }
+}

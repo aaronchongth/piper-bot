@@ -1,0 +1,73 @@
+# proto-file: intrinsic/world/public/proto/object_world_updates.proto
+# proto-message: intrinsic_proto.world.ObjectWorldUpdates
+#
+# Where things are. root is the arm's base frame: x forward, y left, z up.
+
+# The grinder's drive, on the gripper motor's horn.
+updates {
+  update_transform {
+    node_a { by_name { frame { object_name: "piper_arm" frame_name: "grinder_mount" } } }
+    node_b { by_name { object { object_name: "piper_grinder" } } }
+    node_to_update { by_name { object { object_name: "piper_grinder" } } }
+    a_t_b {
+      position { x: 0 y: 0 z: 0 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+
+updates {
+  reparent_object {
+    object { by_name { object_name: "piper_grinder" } }
+    new_parent {
+      reference { by_name { object_name: "piper_arm" } }
+      entity_filter { include_final_entity: true }
+    }
+  }
+}
+
+# The table's top, just under the arm base (its underside is at -7.4 mm) so that they do not count as touching.
+# Assumed: the arm base stands on the table. Not measured.
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "table" } } }
+    node_to_update { by_name { object { object_name: "table" } } }
+    a_t_b {
+      position { x: 0.3 y: 0 z: -0.010 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+
+# The demo's obstacle, parked on the table out of the arm's reach. Keep in step with PARKED in tools/move/demo.py.
+updates {
+  update_transform {
+    node_a { by_name { object { object_name: "root" } } }
+    node_b { by_name { object { object_name: "post" } } }
+    node_to_update { by_name { object { object_name: "post" } } }
+    a_t_b {
+      position { x: 0.75 y: -0.45 z: -0.009 }
+      orientation { x: 0 y: 0 z: 0 w: 1 }
+    }
+  }
+}
+
+# The drive sits inside the wrist frame, where the simple collision shapes overlap. The real parts do not touch: wrist
+# and drive stay at least 4 mm apart at any roll.
+updates {
+  update_collision_settings {
+    collision_settings {
+      collision_rules {
+        left {
+          object_with_filter {
+            reference { by_name { object_name: "piper_arm" } }
+            entity_filter { entity_names: "wrist_link" entity_names: "gripper_link" }
+          }
+        }
+        right { object { by_name { object_name: "piper_grinder" } } }
+        collision_action { is_excluded: true }
+      }
+    }
+  }
+}

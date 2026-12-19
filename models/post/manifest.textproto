@@ -1,0 +1,16 @@
+# proto-file: intrinsic/assets/scene_objects/proto/scene_object_manifest.proto
+# proto-message: intrinsic_proto.scene_objects.SceneObjectManifest
+
+metadata {
+  id {
+    name: "post"
+    package: "com.piperbot"
+  }
+  vendor {
+    display_name: "piper-bot"
+  }
+  display_name: "Post"
+  documentation {
+    description: "An obstacle for trying out motion planning. The origin is in the middle of its underside."
+  }
+}

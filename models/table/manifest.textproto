@@ -1,0 +1,16 @@
+# proto-file: intrinsic/assets/scene_objects/proto/scene_object_manifest.proto
+# proto-message: intrinsic_proto.scene_objects.SceneObjectManifest
+
+metadata {
+  id {
+    name: "table"
+    package: "com.piperbot"
+  }
+  vendor {
+    display_name: "piper-bot"
+  }
+  display_name: "Table"
+  documentation {
+    description: "A table top in one plain colour. The origin is in the middle of its top face."
+  }
+}
