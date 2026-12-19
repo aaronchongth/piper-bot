@@ -9,9 +9,9 @@
     </intrinsic:cartesian_limits>
     <link name="base_link">
       <inertial>
-        <pose>0.0137179 -5.19711e-05 0.0334843 0 -0 0</pose>
-        <mass>0.147</mass>
-        <inertia><ixx>0.000114686</ixx><ixy>-4.5981e-07</ixy><ixz>4.97139e-06</ixz><iyy>0.000136117</iyy><iyz>9.75293e-08</iyz><izz>0.000130364</izz></inertia>
+        <pose>0.00567492426 0.0764033973 0.174398946 0 -0 0</pose>
+        <mass>0.577</mass>
+        <inertia><ixx>0.0221264</ixx><ixy>0.000242527</ixy><ixz>0.000240415</ixz><iyy>0.0203554</iyy><iyz>-0.00343812</iyz><izz>0.002164</izz></inertia>
       </inertial>
       <visual name="base_visual"><geometry><mesh><uri>base.glb</uri></mesh></geometry></visual>
       <collision name="base_0">
@@ -29,6 +29,26 @@
       <collision name="base_3">
         <pose>-0.0271826999 -0.000199441 0.0473999991 -1.57079633 -0 0</pose>
         <geometry><box><size>0.0076 0.042 0.051</size></box></geometry>
+      </collision>
+      <collision name="base_4">
+        <pose>0.0239 0 -0.0038 0 -0 0</pose>
+        <geometry><box><size>0.0898 0.1592 0.0074</size></box></geometry>
+      </collision>
+      <collision name="base_5">
+        <pose>-0.00212 0.11605 -0.0019 0 -0 0</pose>
+        <geometry><box><size>0.0375 0.0731 0.011</size></box></geometry>
+      </collision>
+      <collision name="base_6">
+        <pose>-0.00217 0.11603 0.26565 0 -0 0</pose>
+        <geometry><box><size>0.0256 0.0368 0.5461</size></box></geometry>
+      </collision>
+      <collision name="base_7">
+        <pose>0.02733 0.11603 0.5432 0 -0 0</pose>
+        <geometry><box><size>0.035 0.0368 0.035</size></box></geometry>
+      </collision>
+      <collision name="base_8">
+        <pose>-0.00216999946 0.15950967 -0.00379999813 0 -0 0</pose>
+        <geometry><box><size>0.0237 0.0060607 0.0072</size></box></geometry>
       </collision>
     </link>
     <link name="shoulder_link">
@@ -217,6 +237,12 @@
     </joint>
     <frame name="outlet" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
       <pose>0.02 0.207761786 -0.023400294 -1.57079633 -0 0</pose>
+    </frame>
+    <frame name="wrist_cam" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
+      <pose>-0.046876 0.233547786 -0.044050294 1.57079633 -0 2.53072795</pose>
+    </frame>
+    <frame name="overhead_cam" attached_to="base_link" intrinsic:create_attachment_entity="true">
+      <pose>0.0316169 0.11603 0.533758 -2.70526041 -0 -1.57079633</pose>
     </frame>
   </model>
 </sdf>

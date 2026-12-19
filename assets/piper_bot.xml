@@ -54,6 +54,10 @@
     <mesh name="clamp-m4" file="../../parts/clamp-m4.stl" inertia="shell" scale="0.001 0.001 0.001"/>
     <mesh name="cam-tip" file="../../parts/cam-tip.stl" inertia="shell" scale="0.001 0.001 0.001"/>
     <mesh name="drive-v2" file="../../parts/drive-v2.stl" inertia="shell" scale="0.001 0.001 0.001"/>
+    <mesh name="arm_base" file="../overhead_cam_mount/arm_base.stl" inertia="shell" scale="0.001 0.001 0.001"/>
+    <mesh name="cam_mount_bottom" file="../overhead_cam_mount/cam_mount_bottom.stl" inertia="shell" scale="0.001 0.001 0.001"/>
+    <mesh name="cam_mount_middle" file="../overhead_cam_mount/cam_mount_middle.stl" inertia="shell" scale="0.001 0.001 0.001"/>
+    <mesh name="cam_mount_top" file="../overhead_cam_mount/cam_mount_top.stl" inertia="shell" scale="0.001 0.001 0.001"/>
   </asset>
 
   <worldbody>
@@ -128,6 +132,19 @@
             </body>
           </body>
         </body>
+      </body>
+      <body name="overhead_mount">
+        <geom name="arm_base" pos="0.07305 -0.05343 -0.0024" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" rgba="0.8 0.8 0.84 1" mesh="arm_base"/>
+        <geom name="cam_mount_bottom" pos="-0.02087 0.15254 -0.0074" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" rgba="0.8 0.8 0.84 1" mesh="cam_mount_bottom"/>
+        <geom name="cam_mount_middle" pos="-0.00217 0.11603 0.1807" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" rgba="0.15 0.15 0.17 1" mesh="cam_mount_middle"/>
+        <geom name="cam_mount_top" pos="-0.00217 0.11603 0.1807" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="2" mass="0" rgba="0.15 0.15 0.17 1" mesh="cam_mount_top"/>
+        <geom name="overhead_board" size="0.016 0.016 0.0025" pos="0.0250663 0.11603 0.547806" quat="0.690346 0.153046 -0.153046 -0.690346" type="box" contype="0" conaffinity="0" group="2" mass="0" rgba="0.1 0.45 0.2 1"/>
+        <geom name="overhead_lens" size="0.007 0.006" pos="0.0286586 0.11603 0.540102" quat="0.690346 0.153046 -0.153046 -0.690346" type="cylinder" contype="0" conaffinity="0" group="2" mass="0" rgba="0.05 0.05 0.05 1"/>
+        <geom name="cover_arm_base" size="0.0449 0.0796 0.0037" pos="0.0239 0 -0.0038" type="box" contype="0" conaffinity="0" group="3" mass="0.05" rgba="1 0.3 0.2 0.3"/>
+        <geom name="cover_foot" size="0.01875 0.03655 0.0055" pos="-0.00212 0.11605 -0.0019" type="box" contype="0" conaffinity="0" group="3" mass="0.05" rgba="1 0.3 0.2 0.3"/>
+        <geom name="cover_mast" size="0.0128 0.0184 0.27305" pos="-0.00217 0.11603 0.26565" type="box" contype="0" conaffinity="0" group="3" mass="0.3" rgba="1 0.3 0.2 0.3"/>
+        <geom name="cover_overhead_camera" size="0.0175 0.0184 0.0175" pos="0.02733 0.11603 0.5432" type="box" contype="0" conaffinity="0" group="3" mass="0.03" rgba="1 0.3 0.2 0.3"/>
+        <camera name="overhead_cam" pos="0.0316169 0.11603 0.533758" quat="0.690346 0.153046 -0.153046 -0.690346" fovy="70.5"/>
       </body>
     </body>
   </worldbody>

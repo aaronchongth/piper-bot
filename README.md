@@ -1,7 +1,7 @@
 # piper-bot
 
 An SO-101 arm (`velma_arm`) that grinds pepper: it carries a Piper grinder on a printed wrist, and the
-gripper motor turns it. When the wrist camera sees a red cube, it grinds.
+gripper motor turns it. When the wrist camera sees a red cube, it grinds. A second camera looks down from a mast on its left.
 
 ![The arm at staging and at rest](docs/arm.png)
 
@@ -56,6 +56,9 @@ faster lift is predicted to reach 55 % elbow load, and the stop is at 60 %, so s
 
 ## Safety
 
+- **Do not run `pepper run` or `piper_bot.rest` with the overhead camera's mount fitted until `rest` has been set again.**
+  The saved pose runs into the mount ([docs/assembly.md](docs/assembly.md#arm-base-and-overhead-camera)), and the
+  programs do not know it is there.
 - Start with the grinder resting on the table, within 8 degrees of the `rest` pose in `assets/poses.json`.
 - It knows about the table and itself, not walls, objects or people. Clear the area.
 - After a fault while moving, it stops and **holds with torque on**. Support the arm before cutting power.

@@ -17,6 +17,12 @@ bazel run //:piper_solution -- --address=localhost:17080 --operation_mode=sim
 inctl icon status --address=localhost:17080 --instance_name=icon     # wait for ENABLED
 ```
 
+If a solution was already running, also reload the simulator, or Gazebo keeps the old model:
+
+```bash
+inctl world reset --address=localhost:17080
+```
+
 The first build compiles Core from source, Gazebo included. Later ones take seconds.
 
 ## See it
@@ -28,6 +34,9 @@ tools/gazebo.sh     # the physics simulation; needs the `gz` command
 
 Your own ROS commands need the same settings as `tools/rviz.sh`, `ROS_DOMAIN_ID=0` included. On `/joint_states` the
 bridge uses a UR arm's joint names, in the order of the table below.
+
+The cameras are shapes and frames so far, `wrist_cam` and `overhead_cam` (z out of the lens, x right, y down). They do
+not produce pictures yet.
 
 ## Jog it
 
@@ -41,7 +50,8 @@ Type a joint's number, then hold the left or right arrow key. Space stops, `q` g
 |---|---|---|---|---|---|
 | shoulder_pan | shoulder_lift | elbow_flex | wrist_flex | wrist_roll | gripper (turns the grinder) |
 
-The simulation has no table and the arm does not collide with itself, so it will not stop you from jogging into either.
+The simulation has no table, and the arm does not collide with itself or the overhead camera's mast, which is part of
+the same model. It will not stop you from jogging into any of them.
 
 If ICON is `FAULTED`: `inctl icon clear-faults --address=localhost:17080 --instance_name=icon`, twice if needed.
 Stop everything with `inctl solution stop --address=localhost:17080`.

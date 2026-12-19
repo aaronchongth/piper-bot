@@ -31,6 +31,17 @@ PARTS = {
     "drive-v2": ([[1, 0, 0], [0, 0, -1], [0, 1, 0]], (AX, HORN, AZ), (.15, .40, .85, 1), (90, 0, 0)),
 }
 WOOD = (.45, .29, .16, 1)
+# The overhead camera's mount, in the arm's base frame, mm. The base's ribs sit in the arm base's grooves and the mast
+# clips into its left end. Pieces are drawn y up, x forward. piece: (offset in its own frame, colour)
+PLATE = np.array([73.05, -2.4, 53.43])                       # arm base, from the ribs, grooves and screw holes
+FOOT = PLATE + [-93.92, -5.0, -205.97]                        # against the arm base's end face, tabs in its slots
+MAST = FOOT + [18.7, 188.1, 36.51]                            # the middle and top pieces share a frame
+MOUNT = {"arm_base": (PLATE, (.80, .80, .84, 1)), "cam_mount_bottom": (FOOT, (.80, .80, .84, 1)),
+         "cam_mount_middle": (MAST, (.15, .15, .17, 1)), "cam_mount_top": (MAST, (.15, .15, .17, 1))}
+Y_UP = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]])           # piece -> base
+TILT = math.radians(25)                                       # the camera plate's, forward from straight down
+DOWN = np.array([math.sin(TILT), 0, -math.cos(TILT)])
+OVER = Y_UP @ (MAST + 179.83 * np.array([math.cos(TILT), math.sin(TILT), 0])) + 318.7 * -DOWN   # on the plate's back, between its screw holes
 G = mujoco.mjtGeom
 
 
@@ -42,6 +53,11 @@ def quat(R):
 
 ALONG_Y = quat([[1, 0, 0], [0, 0, 1], [0, -1, 0]])   # a cylinder's axis onto y
 ALONG_X = quat([[0, 0, 1], [0, 1, 0], [-1, 0, 0]])
+
+
+def camera_axes(look, up):
+    """MuJoCo cameras look along -z, with +y up in the picture."""
+    return quat(np.c_[np.cross(look, up), up, -np.asarray(look)])
 
 
 def build(explode=0.0):
@@ -73,7 +89,7 @@ def build(explode=0.0):
         part(F, n)
     grinder = (210, 0, 0)
     show(F, grinder, name="grinder_body", type=G.mjGEOM_CYLINDER, size=[.034, .045, 0], pos=(AX, -162.97, AZ), quat=ALONG_Y, rgba=WOOD)
-    cam_axes = quat(np.c_[np.cross(LOOK, [0, 0, 1]), [0, 0, 1], -LOOK])   # MuJoCo cameras look along -z, +y up
+    cam_axes = camera_axes(LOOK, [0, 0, 1])
     show(F, (0, -90, 0), name="camera_board", type=G.mjGEOM_BOX, size=[.016, .016, .0025], pos=CAM + 2.5 * LOOK, quat=cam_axes, rgba=(.1, .45, .2, 1))
     show(F, (0, -90, 0), name="camera_lens", type=G.mjGEOM_CYLINDER, size=[.007, .006, 0], pos=CAM + 11 * LOOK, quat=cam_axes, rgba=(.05, .05, .05, 1))
     F.add_camera(name="wrist_cam", pos=mm(CAM + 18 * LOOK), quat=cam_axes, fovy=70.5)
@@ -102,6 +118,24 @@ def build(explode=0.0):
         else:
             cover(F, "cover_" + name, G.mjGEOM_BOX, (hi - lo) / 2e3, (lo + hi) / 2, mass)
     cover(F, "cover_camera", G.mjGEOM_BOX, [.036, .0315, .023], (-49, -211, 45), 0.02)
+
+    over = s.body("base").add_body(name="overhead_mount")
+    for n, (t, rgba) in MOUNT.items():
+        m = s.add_mesh(name=n, file=f"../overhead_cam_mount/{n}.stl", scale=[1e-3] * 3, inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL)
+        show(over, name=n, type=G.mjGEOM_MESH, meshname=m.name, pos=Y_UP @ t, quat=quat(Y_UP), rgba=rgba)
+    # the board is on the plate's back and the lens comes through it
+    axes = camera_axes(DOWN, [math.cos(TILT), 0, math.sin(TILT)])
+    show(over, name="overhead_board", type=G.mjGEOM_BOX, size=[.016, .016, .0025], pos=OVER - 2.5 * DOWN, quat=axes, rgba=(.1, .45, .2, 1))
+    show(over, name="overhead_lens", type=G.mjGEOM_CYLINDER, size=[.007, .006, 0], pos=OVER + 6 * DOWN, quat=axes, rgba=(.05, .05, .05, 1))
+    over.add_camera(name="overhead_cam", pos=mm(OVER + 13 * DOWN), quat=axes, fovy=70.5)
+    foot, mast = Y_UP @ FOOT, Y_UP @ MAST
+    for name, lo, hi, mass in (   # masses are guesses: part-filled prints
+            ("cover_arm_base", (-21, -79.6, -7.5), (68.8, 79.6, -.1), .05),
+            ("cover_foot", (foot[0], 79.5, foot[2]), (foot[0] + 37.5, 152.6, foot[2] + 11), .05),
+            ("cover_mast", (mast[0] - 12.8, mast[1] - 18.4, foot[2]), (mast[0] + 12.8, mast[1] + 18.4, mast[2] + 358), .30),
+            ("cover_overhead_camera", (mast[0] + 12, mast[1] - 18.4, mast[2] + 345), (mast[0] + 47, mast[1] + 18.4, mast[2] + 380), .03)):
+        lo, hi = np.array(lo), np.array(hi)
+        cover(over, name, G.mjGEOM_BOX, (hi - lo) / 2e3, (lo + hi) / 2, mass)
 
     act = s.add_actuator(s.find_default("sts3215"))
     act.name, act.target, act.trntype = "gripper", "gripper", mujoco.mjtTrn.mjTRN_JOINT
@@ -165,10 +199,11 @@ def main():
     print(f, "joints", [m.joint(i).name for i in range(m.njnt)], "keys", [m.key(i).name for i in range(m.nkey)],
           f"wrist mass {m.body('grinder_wrist').subtreemass[0]:.2f} kg")
     docs, shown, apart = ROOT / "docs", scene(build()), scene(build(1.0))
-    arm = lambda d: np.array([.07, .05, .11])
-    a, at = picture(shown, "staging", arm, .62, -50, -12)
-    label(a, at, {"grinder_dome": ("grinder", 190, -30), "drive-v2": ("drive fork", 190, -50), "clamp-m4": ("clamp cap", 190, 40)})
-    b, _ = picture(shown, "rest", arm, .62, -50, -12)
+    arm = lambda d: np.array([.07, .05, .25])
+    a, at = picture(shown, "staging", arm, 1.0, -50, -12)
+    label(a, at, {"grinder_dome": ("grinder", 190, -30), "drive-v2": ("drive fork", 190, -50), "clamp-m4": ("clamp cap", 190, 40),
+                  "overhead_board": ("overhead camera", -170, 40), "arm_base": ("arm base", -150, 60)})
+    b, _ = picture(shown, "rest", arm, 1.0, -50, -12)
     both = Image.new("RGB", (1800, 800))
     for x, (i, t) in enumerate(((a, "staging"), (b, "rest"))):
         ImageDraw.Draw(i).text((20, 16), t, font=font(30), fill="black")

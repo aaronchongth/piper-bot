@@ -157,11 +157,13 @@ def main():
     m = mujoco.MjModel.from_xml_path(str(ROOT / "assets/piper_bot.xml"))
     OUT.mkdir(parents=True, exist_ok=True)
     body = {m.body(b).name: b for b in range(1, m.nbody)}
+    # grinder_wrist and overhead_mount: bodies without a joint
+    fixed_to = {n: m.body(m.body_parentid[b]).name for n, b in body.items() if n != "base" and not m.body_jntnum[b]}
     links, joints = [], []
     for name, b in body.items():
-        if name == "grinder_wrist":      # screwed to `gripper`: drawn and weighed as part of it
+        if name in fixed_to:             # drawn and weighed as part of the body it is screwed to
             continue
-        fixed = [b] + ([body["grinder_wrist"]] if name == "gripper" else [])
+        fixed = [b] + [body[c] for c, p in fixed_to.items() if p == name]
         visuals, boxes = [], []
         for c in fixed:
             p, r = (np.zeros(3), np.eye(3)) if c == b else (m.body_pos[c], rotation(m.body_quat[c]))
@@ -192,10 +194,10 @@ def main():
         j = m.body_jntadr[b]
         parent = m.body(m.body_parentid[b]).name
         p, r = m.body_pos[b], rotation(m.body_quat[b])
-        if parent == "grinder_wrist":    # its frame is gone from the SDF: go through it
+        if parent in fixed_to:           # its frame is gone from the SDF: go through it
             w = body[parent]
             p, r = m.body_pos[w] + rotation(m.body_quat[w]) @ p, rotation(m.body_quat[w]) @ r
-            parent = "gripper"
+            parent = fixed_to[parent]
         lo, hi = m.jnt_range[j]
         joints.append(f"""    <joint name="{m.joint(j).name}" type="revolute">
       <pose relative_to="{parent}_link">{pose(p, r)}</pose>
@@ -207,10 +209,17 @@ def main():
       </axis>
     </joint>
 """)
-    w = body["grinder_wrist"]
-    site = m.site("outlet")
-    rw = rotation(m.body_quat[w])
-    outlet = pose(m.body_pos[w] + rw @ site.pos, rw @ rotation(site.quat))
+    # z points out of the grinder and out of the cameras; a camera's x is right and y down in its picture
+    flip = np.diag([1, -1, -1])
+    frames = []
+    for name, b, p, r in [("outlet", m.site("outlet").bodyid[0], m.site("outlet").pos, rotation(m.site("outlet").quat))] + [
+            (m.camera(c).name, m.cam_bodyid[c], m.cam_pos[c], rotation(m.cam_quat[c]) @ flip) for c in range(m.ncam)]:
+        on = fixed_to[m.body(b).name]
+        rb = rotation(m.body_quat[b])
+        frames.append(f"""    <frame name="{name}" attached_to="{on}_link" intrinsic:create_attachment_entity="true">
+      <pose>{pose(m.body_pos[b] + rb @ p, rb @ r)}</pose>
+    </frame>
+""")
     (OUT / "piper_arm.sdf").write_text(f"""<?xml version="1.0"?>
 <!-- Written by tools/build_sdf.py from assets/piper_bot.xml; do not edit. Arm from TheRobotStudio/SO-ARM100, Apache-2.0. -->
 <sdf xmlns:intrinsic="https://intrinsic.ai/" version="1.9">
@@ -220,10 +229,7 @@ def main():
       <intrinsic:min_translational_position>-2 -2 -2</intrinsic:min_translational_position>
       <intrinsic:max_translational_position>2 2 2</intrinsic:max_translational_position>
     </intrinsic:cartesian_limits>
-{"".join(links)}{"".join(joints)}    <frame name="outlet" attached_to="gripper_link" intrinsic:create_attachment_entity="true">
-      <pose>{outlet}</pose>
-    </frame>
-  </model>
+{"".join(links)}{"".join(joints)}{"".join(frames)}  </model>
 </sdf>
 """)
 
