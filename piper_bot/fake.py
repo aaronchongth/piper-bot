@@ -12,7 +12,7 @@ import numpy as np
 
 from . import rest
 from .bringup import Arm
-from .config import ARM_ID, ASSETS, CALIBRATION
+from .config import ARM_ID, CALIBRATION
 from .model import BODY
 
 RISING, STUCK = 8.2, 10.2  # deg of lag; reproduces the real slow run's 50 % peak
@@ -85,7 +85,7 @@ class FakeArm(Arm):
 
 
 class FakeCamera:
-    """Plays a saved view; a red square is painted in once the cube has "appeared"."""
+    """Plays a grey picture; a red square is painted in once the cube has "appeared"."""
 
     def __init__(self, after=2.0, viewer=None):
         self.after, self.t, self.viewer, self.armed = after, time.monotonic(), viewer, False
@@ -94,9 +94,7 @@ class FakeCamera:
             threading.Thread(target=self._play, daemon=True).start()
 
     def _play(self):
-        view = cv2.imread(str(ASSETS / "demo.jpg"))
-        if view is None:
-            view = np.full((720, 1280, 3), 90, np.uint8)
+        view = np.full((720, 1280, 3), 90, np.uint8)
         while not self.done.wait(1 / 15):
             f, box = view.copy(), None
             if self.armed and self.seen():

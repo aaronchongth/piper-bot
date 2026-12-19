@@ -1,0 +1,83 @@
+{
+  "part_name": "so101-grinder-clamp-m4",
+  "summary": "Clamp cap that closes the grinder wrist's cradle around the Piper grinder body, held by 2 M4x20 ISO 4762 socket-head bolts into 2 M4 nuts in the frame's ears. Its bore follows the barrel from body z 6 to 60, past its widest point (z 26) on both sides, so the grinder cannot slide out either way.",
+  "family": "clip",
+  "print": {
+    "material": "PLA",
+    "strength": "standard",
+    "fineness": "standard"
+  },
+  "assembly_method": "through bolts: 2x M4x20 ISO 4762 socket-head bolts through the cap's ears into 2 M4 nuts held in the wrist frame's ears (so101-grinder-wrist-m4) (3 mm hex key)",
+  "dimensions": [
+    {
+      "name": "bolt hole (clearance M4)",
+      "value_mm": 4.45,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "bolt spacing either side of the motor axis",
+      "value_mm": 52.0,
+      "tolerance_mm": 0.2
+    },
+    {
+      "name": "ear thickness under the head",
+      "value_mm": 10.0,
+      "tolerance_mm": 0.2
+    },
+    {
+      "name": "bore radius at body z 26 (widest)",
+      "value_mm": 34.19,
+      "tolerance_mm": 0.2
+    },
+    {
+      "name": "cap length along the body (z 6-60)",
+      "value_mm": 54.0,
+      "tolerance_mm": 0.2
+    }
+  ],
+  "mates": [
+    {
+      "fit_case": "clearance_m4",
+      "count": 2,
+      "note": "M4x20 ISO 4762 bolts into the frame's nuts"
+    }
+  ],
+  "features": [
+    "Dimensions read from the frame's own script, so the two cannot disagree.",
+    "16-sided outside so it stands on a flat end face; printed on its end (body axis vertical).",
+    "Closing the 1 mm split gap squeezes the barrel by 0.7 mm across."
+  ],
+  "specs": [
+    {
+      "item": "SO-101 follower wrist (Wrist_Roll_Follower_SO101)",
+      "spec": "gripper motor pocket, roll-horn mount, motor screw holes",
+      "value": "kept exactly from the STEP below the cut at z 48",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO101/Wrist_Roll_Follower_SO101.step"
+    },
+    {
+      "item": "SO-101 gripper motor horn",
+      "spec": "4 M3 screws on a 9.9 mm square plus the centre screw; stock jaw plate 3.5 mm under the heads, M3x6 pan head",
+      "value": "measured in the SO101 assembly STEP",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100/tree/main/STEP/SO101"
+    },
+    {
+      "item": "Piper grinder (piper.now)",
+      "spec": "top 89.2 mm tall, T-handle v -15.95..15.79 and radius 39.5 about its stem; body barrel r 34.0 at body z 24-26, 32.35 at z 52, 31.4 at z 62, 90 mm tall",
+      "value": "measured from the user's piper-top.stl and piper-body.stl",
+      "source": "the owner's scans, not in this repository"
+    },
+    {
+      "item": "Piper grinder mass",
+      "spec": "walnut or maple with stainless mechanism; top seated about 20 mm into the body",
+      "value": "400 g at most, measured",
+      "source": "the user (weighed)"
+    },
+    {
+      "item": "STS3215 servo (SO-101 follower)",
+      "spec": "7.4 V version stall 16.5 kg.cm at 6 V; 12 V version 30 kg.cm; continuous motor mode supported",
+      "value": "16.5 / 30 kg.cm",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100 README; https://www.waveshare.com/wiki/ST3215_Servo"
+    }
+  ],
+  "questions": []
+}

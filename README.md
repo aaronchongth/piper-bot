@@ -3,6 +3,10 @@
 An SO-101 arm (`velma_arm`) that grinds pepper: it carries a Piper grinder on a printed wrist, and the
 gripper motor turns it. When the wrist camera sees a red cube, it grinds.
 
+![The arm at staging and at rest](docs/arm.png)
+
+How it is put together, the frames and the model: [docs/assembly.md](docs/assembly.md).
+
 ## Set up a machine
 
 Tested on Ubuntu 24.04, x86_64, Python 3.12. Needs [uv](https://docs.astral.sh/uv/).
@@ -74,6 +78,8 @@ faster lift is predicted to reach 55 % elbow load, and the stop is at 60 %, so s
 | `assets/poses.json` | `rest`, `staging` and `demo` poses, degrees |
 | `assets/parts/` | the printed parts, ready to print |
 | `assets/so101/` | arm model from [SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100), Apache-2.0 |
+| `assets/piper_bot.xml` | MuJoCo model of the whole robot, written by `tools/build_assembly.py` |
+| `cad/` | source of the printed parts |
 | `outputs/` | logs and pictures, not in git |
 
 Pan is negative anticlockwise seen from above. Control is P-only (P=16, I=0), so the arm sags under the

@@ -22,7 +22,7 @@ class Model:
     def __init__(self):
         s = mujoco.MjSpec.from_file(str(MJCF))
         s.delete(s.body("moving_jaw_so101_v1"))
-        g = s.body("gripper")
+        g = s.body("gripper").add_body(name="payload")  # its own body: "gripper" has a fixed mass, which hides its geoms
         for name, lo, hi, mass in BOXES:
             lo, hi = np.array(lo) / 1e3, np.array(hi) / 1e3
             g.add_geom(name=name, type=mujoco.mjtGeom.mjGEOM_BOX, size=(hi - lo) / 2,
@@ -30,7 +30,7 @@ class Model:
         self.m = s.compile()
         self.d = mujoco.MjData(self.m)
         self.pay = [self.m.geom(b[0]).id for b in BOXES]
-        near = {"gripper", "wrist"}  # bolted to, or adjacent to, the payload
+        near = {"payload", "gripper", "wrist"}  # bolted to, or adjacent to, the payload
         self.links = [i for i in range(self.m.ngeom)
                       if self.m.body(self.m.geom_bodyid[i]).name not in near | {"world"}]
 

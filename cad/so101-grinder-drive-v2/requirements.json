@@ -1,0 +1,113 @@
+{
+  "part_name": "so101-grinder-drive-v2",
+  "summary": "Drive fork v2 on the SO-101 gripper motor horn for the Piper grinder: same horn interface as v1 (stock 4 M3x6 pan-head screws and the centre screw through a 3.5 mm plate); a solid 45 degree cone, cut to 48 mm across, holds the T-handle in a cavity shaped to the handle's outline (over the 17-22 mm seat range, +0.3 mm), open along the jaws so the grinder still slides out sideways; an M3x12 pinch screw pushes a printed pad onto the taller knob to take up the last play.",
+  "family": "adapter",
+  "print": {
+    "material": "PLA",
+    "strength": "strong",
+    "fineness": "standard"
+  },
+  "assembly_method": "through bolts into the servo horn (stock 4x M3x6 ISO 7045 pan head + centre screw, from inside the tube); pinch: 1x M3x12 ISO 4762 into a captive M3 ISO 4032 nut in a slot open at the jaw's top, pushing a loose printed pad (so101-grinder-drive-v2-pad)",
+  "dimensions": [
+    {
+      "name": "horn screw square",
+      "value_mm": 9.9,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "plate under the screw heads",
+      "value_mm": 3.5,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "hub radius until w 5.8 (stock wrist at 10.34)",
+      "value_mm": 10.0,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "clearance around the handle's outline",
+      "value_mm": 0.3,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "jaw outer faces, either side",
+      "value_mm": 24.0,
+      "tolerance_mm": 0.2
+    },
+    {
+      "name": "swept radius (frame clear of 46.3)",
+      "value_mm": 46.3,
+      "tolerance_mm": 0.05
+    },
+    {
+      "name": "fork length from the horn face",
+      "value_mm": 60.0,
+      "tolerance_mm": 0.5
+    },
+    {
+      "name": "pad pocket depth",
+      "value_mm": 3.0,
+      "tolerance_mm": 0.1
+    }
+  ],
+  "mates": [
+    {
+      "fit_case": "clearance_m3",
+      "count": 5,
+      "note": "the stock jaw's 4 M3x6 pan-head screws on the horn's 9.9 mm square, and the centre screw"
+    },
+    {
+      "fit_case": "clearance_m3",
+      "count": 1,
+      "note": "M3x12 ISO 4762 pinch screw"
+    },
+    {
+      "fit_case": "nut_trap_m3",
+      "count": 1,
+      "note": "its M3 nut, dropped into the slot from the jaw's top"
+    }
+  ],
+  "features": [
+    "Printed plate-down on the bed (the horn face), axis vertical.",
+    "Tool bore r 10.5 through the floor, key paths over the horn screws, as v1.",
+    "Floor at w 26; the grinder top sits about 20 mm into the body (the user), allowed 17 to 22 mm.",
+    "Cavity: at each w, the handle's widest extent across the jaws over its length and the whole seat range, +0.3 mm, the same at every u: the handle slides in and out along the jaws, fits one way round only (knobs offset), and each knob meets both jaws at its widest point.",
+    "Cavity walls narrow upwards at no more than 40 degrees from vertical, for printing without support.",
+    "Body: 45 degree cone from the tube (r 18.5 at w 21.5) to r 46.3, cut to |v| <= 24: within the frame's fork sweep.",
+    "Pinch: M3x12 through the -v jaw at u -24, w 41 into a captive nut; it pushes the pad out of its 3 mm pocket onto the taller knob. Tighten until the handle has no play; do not force it.",
+    "Handle measured by the user with calipers: middle 14.28, taller knob 25.3, smaller knob 19.4 mm; the STL gives 13.8-14.9, 25.2 and 19.3."
+  ],
+  "specs": [
+    {
+      "item": "SO-101 follower wrist (Wrist_Roll_Follower_SO101)",
+      "spec": "gripper motor pocket, roll-horn mount, motor screw holes",
+      "value": "kept exactly from the STEP below the cut at z 48",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO101/Wrist_Roll_Follower_SO101.step"
+    },
+    {
+      "item": "SO-101 gripper motor horn",
+      "spec": "4 M3 screws on a 9.9 mm square plus the centre screw; stock jaw plate 3.5 mm under the heads, M3x6 pan head",
+      "value": "measured in the SO101 assembly STEP",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100/tree/main/STEP/SO101"
+    },
+    {
+      "item": "Piper grinder (piper.now)",
+      "spec": "top 89.2 mm tall, T-handle v -15.95..15.79 and radius 39.5 about its stem; body barrel r 34.0 at body z 24-26, 32.35 at z 52, 31.4 at z 62, 90 mm tall",
+      "value": "measured from the user's piper-top.stl; checked against the user's calipers (middle 14.28, knobs 25.3 and 19.4 mm vs STL 13.8-14.9, 25.2, 19.3)",
+      "source": "the owner's scans, not in this repository"
+    },
+    {
+      "item": "Piper grinder mass",
+      "spec": "walnut or maple with stainless mechanism; top seated about 20 mm into the body",
+      "value": "400 g at most, measured",
+      "source": "the user (weighed)"
+    },
+    {
+      "item": "STS3215 servo (SO-101 follower)",
+      "spec": "7.4 V version stall 16.5 kg.cm at 6 V; 12 V version 30 kg.cm; continuous motor mode supported",
+      "value": "16.5 / 30 kg.cm",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100 README; https://www.waveshare.com/wiki/ST3215_Servo"
+    }
+  ],
+  "questions": []
+}

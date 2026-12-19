@@ -1,0 +1,35 @@
+{
+  "part_name": "so101-grinder-drive-v2-pad",
+  "summary": "Pinch pad for drive fork v2: a 8.8 x 5.8 x 3 mm PLA block that the fork's M3x12 pinch screw pushes out of its pocket onto the grinder's taller knob, so the screw tip does not mark the wood.",
+  "family": "adapter",
+  "print": {
+    "material": "PLA",
+    "strength": "strong",
+    "fineness": "standard"
+  },
+  "assembly_method": "single part: slides into the fork's pad pocket by hand, held there by the grinder's handle; pushed by the fork's pinch screw",
+  "dimensions": [
+    {
+      "name": "pad width (pocket 9.0)",
+      "value_mm": 8.8,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "pad height (pocket 6.0)",
+      "value_mm": 5.8,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "pad thickness (pocket depth)",
+      "value_mm": 3.0,
+      "tolerance_mm": 0.1
+    }
+  ],
+  "mates": [],
+  "features": [
+    "Fits the so101-grinder-drive-v2 pad pocket (9 x 6 x 3 mm) with 0.1 mm each side.",
+    "Printed flat; 0.4 mm chamfer on the bed edges, 0.3 mm on the top edges to ease it in."
+  ],
+  "specs": [],
+  "questions": []
+}

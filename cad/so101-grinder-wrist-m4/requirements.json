@@ -1,0 +1,131 @@
+{
+  "part_name": "so101-grinder-wrist-m4",
+  "summary": "Replacement for the SO-101 follower's Wrist_Roll_Follower: the stock part below its jaw fin, kept exactly (gripper motor pocket, roll-horn mount, motor screw holes), plus a truss-ribbed cradle that holds a Piper grinder body coaxial with the gripper motor, 99-189 mm out from the horn along the motor axis. A clamp cap (so101-grinder-clamp-m4) closes the cradle with 2 M4x20 socket-head bolts into 2 M4 nuts held in slots in this part's ears.",
+  "family": "mount",
+  "print": {
+    "material": "PLA",
+    "strength": "strong",
+    "fineness": "standard"
+  },
+  "assembly_method": "captive nuts: stock motor and roll-horn screws as on the original wrist part; 2x M4 ISO 4032 nuts slid into slots from the ears' outer sides; the clamp cap closes on them with 2x M4x20 ISO 4762 socket-head bolts",
+  "dimensions": [
+    {
+      "name": "gripper motor axis from the roll axis (x)",
+      "value_mm": 20.0,
+      "tolerance_mm": 0.05
+    },
+    {
+      "name": "gripper motor axis height (z)",
+      "value_mm": 24.35,
+      "tolerance_mm": 0.05
+    },
+    {
+      "name": "cradle bore radius at body z 13 (body r 32.71 + 0.15)",
+      "value_mm": 32.86,
+      "tolerance_mm": 0.2
+    },
+    {
+      "name": "bolt hole diameter (clearance M4)",
+      "value_mm": 4.45,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "nut slot across flats",
+      "value_mm": 7.25,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "wall between the nut and the split face",
+      "value_mm": 4.5,
+      "tolerance_mm": 0.2
+    },
+    {
+      "name": "bolt spacing either side of the motor axis",
+      "value_mm": 52.0,
+      "tolerance_mm": 0.2
+    },
+    {
+      "name": "split gap to the clamp cap",
+      "value_mm": 1.0,
+      "tolerance_mm": 0.2
+    },
+    {
+      "name": "ear height (z) around each bolt",
+      "value_mm": 14.0,
+      "tolerance_mm": 0.2
+    }
+  ],
+  "mates": [
+    {
+      "fit_case": "clearance_m4",
+      "count": 2,
+      "note": "M4x20 ISO 4762 bolts from the clamp cap (so101-grinder-clamp-m4)"
+    },
+    {
+      "fit_case": "clearance_m3",
+      "count": 2,
+      "note": "M3x20 from the output-end camera bracket (so101-grinder-cam-tip)"
+    },
+    {
+      "fit_case": "nut_trap_m3",
+      "count": 2,
+      "note": "M3 nuts for that bracket, slid in from the spine's outer face"
+    }
+  ],
+  "features": [
+    "F frame = the stock STEP's frame: roll axis z, gripper motor shaft along y at x 20.0, z 24.35, horn face y -18.78.",
+    "The stock jaw fin (above z 48) is cut off; everything below is kept, nothing added inside the stock box in front of x -32.",
+    "Grinder hangs on the motor axis, top first, its T-handle in the drive fork (so101-grinder-drive); the top sits 17 to 22 mm into the body (about 20, the user); body top at y -117.95, base -207.98.",
+    "Two 6 mm cheeks grip the barrel at body z 53-59 and 7-13, either side of its widest point (z 26, r 34.04), so it cannot slide either way; the base face (z 0) stays clear for the magnetic bottom piece.",
+    "The cradle is open towards +x: with the cap off the grinder lifts out sideways.",
+    "Clear of: the fork's sweep (r 46.3), the handle (r 39.6), the hub and tube, the roll motor's sweep (r 40, z < 6).",
+    "Printed lying on its back (F -x face on the bed).",
+    "M4 version of so101-grinder-wrist: same geometry but 4.45 mm bolt holes, 7.25 mm nut slots and 14 mm tall ears (12 in the M3 version).",
+    "Output-end camera mount: a block x -41..-17, y -201.98..-182.98, z 22..68 on cheek B's -x side, 2 M3 holes (x -27, z 32 and 58) into its end face with M3 nut slots open to x -41; the stock nut recess for the upper camera bracket stays as it is."
+  ],
+  "specs": [
+    {
+      "item": "SO-101 follower wrist (Wrist_Roll_Follower_SO101)",
+      "spec": "gripper motor pocket, roll-horn mount, motor screw holes",
+      "value": "kept exactly from the STEP below the cut at z 48",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO101/Wrist_Roll_Follower_SO101.step"
+    },
+    {
+      "item": "SO-101 gripper motor horn",
+      "spec": "4 M3 screws on a 9.9 mm square plus the centre screw; stock jaw plate 3.5 mm under the heads, M3x6 pan head",
+      "value": "measured in the SO101 assembly STEP",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100/tree/main/STEP/SO101"
+    },
+    {
+      "item": "Piper grinder (piper.now)",
+      "spec": "top 89.2 mm tall, T-handle v -15.95..15.79 and radius 39.5 about its stem; body barrel r 34.0 at body z 24-26, 32.35 at z 52, 31.4 at z 62, 90 mm tall",
+      "value": "measured from the user's piper-top.stl and piper-body.stl",
+      "source": "the owner's scans, not in this repository"
+    },
+    {
+      "item": "Piper grinder mass",
+      "spec": "walnut or maple with stainless mechanism; top seated about 20 mm into the body",
+      "value": "400 g at most, measured",
+      "source": "the user (weighed)"
+    },
+    {
+      "item": "STS3215 servo (SO-101 follower)",
+      "spec": "7.4 V version stall 16.5 kg.cm at 6 V; 12 V version 30 kg.cm; continuous motor mode supported",
+      "value": "16.5 / 30 kg.cm",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100 README; https://www.waveshare.com/wiki/ST3215_Servo"
+    },
+    {
+      "item": "ISO 4032 M4 hex nut",
+      "spec": "across flats s max; thickness m max",
+      "value": "7.00 mm; 3.20 mm (no fit case: slot 7.25 across flats, the 0.25 mm the nut_trap_m3 and nut_trap_m5 cases add)",
+      "source": "https://www.fasteners.eu/standards/ISO/4032/"
+    },
+    {
+      "item": "ISO 4762 M4 socket head cap screw",
+      "spec": "head diameter dk max; head height k max; hex socket",
+      "value": "7.00 mm; 4.00 mm; 3 mm key",
+      "source": "https://www.fasteners.eu/standards/ISO/4762/"
+    }
+  ],
+  "questions": []
+}

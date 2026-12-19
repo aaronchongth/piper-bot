@@ -1,0 +1,85 @@
+{
+  "part_name": "so101-grinder-cam-tip",
+  "summary": "Output-end wrist camera bracket for the SO-101 grinder wrist, M4 version: holds the same 32x32 mm UVC camera board as the upstream SO101 wrist camera mount beside the grinder's output, turned 35 degrees in towards the grinder's axis, so it sees the plate past the grinder's end. Bolts to the M4 frame's cradle-end block with 2 M3 socket-head bolts into 2 M3 nuts in the frame's slots.",
+  "family": "mount",
+  "print": {
+    "material": "PLA",
+    "strength": "strong",
+    "fineness": "standard"
+  },
+  "assembly_method": "captive nuts: 2x M3x20 (M3x16 also fits) ISO 4762 socket-head bolts through the bracket's flange into 2x M3 ISO 4032 nuts slid into the frame's slots from its outer (-x) side; camera board on 4 M2 servo screws that cut their own thread, as upstream",
+  "dimensions": [
+    {
+      "name": "M3 clearance holes",
+      "value_mm": 3.35,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "M3 hole spacing (frame block)",
+      "value_mm": 26.0,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "flange thickness",
+      "value_mm": 5.0,
+      "tolerance_mm": 0.2
+    },
+    {
+      "name": "camera plate thickness (upstream)",
+      "value_mm": 4.2,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "camera hole square (upstream)",
+      "value_mm": 27.0,
+      "tolerance_mm": 0.15
+    },
+    {
+      "name": "camera hole diameter (upstream, M2 self-tapping)",
+      "value_mm": 2.0,
+      "tolerance_mm": 0.1
+    },
+    {
+      "name": "camera turned in towards the grinder's axis (degrees)",
+      "value_mm": 35.0,
+      "tolerance_mm": 0.5
+    }
+  ],
+  "mates": [
+    {
+      "fit_case": "clearance_m3",
+      "count": 2,
+      "note": "M3x20 ISO 4762 bolts into the M4 frame's camera-tip nut slots (nut_trap_m3 in the frame)"
+    }
+  ],
+  "features": [
+    "Frame F of so101-grinder-wrist-m4: the flange sits on the end face (y -201.98) of the block at x -41..-17, z 22..68 on the cradle's -x side.",
+    "Camera plate beyond the frame's side (x < -41), past the cradle's end, facing 35 degrees in from -y towards the grinder's axis; board on its front face, lens forward, USB plug through the window behind.",
+    "Window as upstream (16 x 16 plus 6 x 25), with a 45 degree roof on the 16 mm square so it prints standing.",
+    "A 3 mm floor behind the plate for grip on the bed, beside the frame, not in the camera's view.",
+    "Clear of the M4 frame, M4 cap, grinder body, and an allowance of 69 mm across x 40 mm past the base for the magnetic bottom piece (not modelled).",
+    "Assembly: M3 nuts into the frame's two camera-tip slots from the frame's outer side; bracket onto the block's end face; 2 M3x20 bolts from the front, 2.5 mm hex key; camera on 4 M2 screws from the front.",
+    "Printed standing on its bottom (F z up)."
+  ],
+  "specs": [
+    {
+      "item": "SO101 wrist camera hex-nut mount (32x32 UVC module)",
+      "spec": "camera hole square, hole diameter, window, plate thickness",
+      "value": "27 mm square of 2.0 mm holes; window 16x16 + 6x25; plate 4.2 mm (measured in its STEP)",
+      "source": "https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module"
+    },
+    {
+      "item": "inno-maker U20CAM-1080P (32x32 USB camera)",
+      "spec": "field of view",
+      "value": "102 deg horizontal, 120 deg diagonal",
+      "source": "https://www.inno-maker.com/product/u20cam-1080p/"
+    },
+    {
+      "item": "Piper grinder magnetic bottom piece",
+      "spec": "size",
+      "value": "not provided; allowance r 34.5 for 40 mm past the base",
+      "source": "assumed"
+    }
+  ],
+  "questions": []
+}
