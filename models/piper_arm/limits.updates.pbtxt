@@ -1,0 +1,164 @@
+# proto-file: intrinsic/scene/proto/v1/scene_object_updates.proto
+# proto-message: intrinsic_proto.scene_object.v1.SceneObjectUpdates
+# Written by tools/build_sdf.py; do not edit.
+# Positions are the SO-101's. System velocity, acceleration and jerk are for simulation, not measured.
+updates {
+  update_joints {
+    joint_positions {
+      key: "shoulder_pan"
+      value: -0.66514
+    }
+    joint_positions {
+      key: "shoulder_lift"
+      value: -0.91839
+    }
+    joint_positions {
+      key: "elbow_flex"
+      value: 0.31451
+    }
+    joint_positions {
+      key: "wrist_flex"
+      value: 0.60144
+    }
+    joint_positions {
+      key: "wrist_roll"
+      value: 1.61495
+    }
+    joint_positions {
+      key: "gripper"
+      value: 0.00000
+    }
+    joint_system_limits {
+      key: "shoulder_pan"
+      value {
+        min_position: -1.91986
+        max_position: 1.91986
+        max_velocity: 4
+        max_acceleration: 20
+        max_jerk: 5000
+        max_effort: 2.94
+      }
+    }
+    joint_system_limits {
+      key: "shoulder_lift"
+      value {
+        min_position: -1.74533
+        max_position: 1.74533
+        max_velocity: 4
+        max_acceleration: 20
+        max_jerk: 5000
+        max_effort: 2.94
+      }
+    }
+    joint_system_limits {
+      key: "elbow_flex"
+      value {
+        min_position: -1.69000
+        max_position: 1.69000
+        max_velocity: 4
+        max_acceleration: 20
+        max_jerk: 5000
+        max_effort: 2.94
+      }
+    }
+    joint_system_limits {
+      key: "wrist_flex"
+      value {
+        min_position: -1.65806
+        max_position: 1.65806
+        max_velocity: 4
+        max_acceleration: 20
+        max_jerk: 5000
+        max_effort: 2.94
+      }
+    }
+    joint_system_limits {
+      key: "wrist_roll"
+      value {
+        min_position: -2.74385
+        max_position: 2.84121
+        max_velocity: 4
+        max_acceleration: 20
+        max_jerk: 5000
+        max_effort: 2.94
+      }
+    }
+    joint_system_limits {
+      key: "gripper"
+      value {
+        min_position: -1.12824
+        max_position: 1.12824
+        max_velocity: 4
+        max_acceleration: 20
+        max_jerk: 5000
+        max_effort: 2.94
+      }
+    }
+    joint_application_limits {
+      key: "shoulder_pan"
+      value {
+        min_position: -1.90241
+        max_position: 1.90241
+        max_velocity: 1
+        max_acceleration: 5
+        max_jerk: 2000
+        max_effort: 2.94
+      }
+    }
+    joint_application_limits {
+      key: "shoulder_lift"
+      value {
+        min_position: -1.72788
+        max_position: 1.72788
+        max_velocity: 1
+        max_acceleration: 5
+        max_jerk: 2000
+        max_effort: 2.94
+      }
+    }
+    joint_application_limits {
+      key: "elbow_flex"
+      value {
+        min_position: -1.67255
+        max_position: 1.67255
+        max_velocity: 1
+        max_acceleration: 5
+        max_jerk: 2000
+        max_effort: 2.94
+      }
+    }
+    joint_application_limits {
+      key: "wrist_flex"
+      value {
+        min_position: -1.64061
+        max_position: 1.64061
+        max_velocity: 1
+        max_acceleration: 5
+        max_jerk: 2000
+        max_effort: 2.94
+      }
+    }
+    joint_application_limits {
+      key: "wrist_roll"
+      value {
+        min_position: -2.72640
+        max_position: 2.82376
+        max_velocity: 1
+        max_acceleration: 5
+        max_jerk: 2000
+        max_effort: 2.94
+      }
+    }
+    joint_application_limits {
+      key: "gripper"
+      value {
+        min_position: -1.11079
+        max_position: 1.11079
+        max_velocity: 1
+        max_acceleration: 5
+        max_jerk: 2000
+        max_effort: 2.94
+      }
+    }
+  }
+}

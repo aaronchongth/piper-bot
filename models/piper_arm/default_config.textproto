@@ -1,0 +1,8 @@
+# proto-file: google/protobuf/any.proto
+# proto-message: google.protobuf.Any
+
+# Gazebo infers the joint interfaces from the arm's model, so there is no module_config.
+[type.googleapis.com/intrinsic_proto.icon.HardwareModuleConfig]: {
+  drives_realtime_clock: true
+  control_frequency_hz: 500
+}

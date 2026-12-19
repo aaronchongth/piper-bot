@@ -1,0 +1,16 @@
+# proto-file: intrinsic/assets/scene_objects/proto/scene_object_manifest.proto
+# proto-message: intrinsic_proto.scene_objects.SceneObjectManifest
+
+metadata {
+  id {
+    name: "piper_arm_scene_object"
+    package: "com.piperbot"
+  }
+  vendor {
+    display_name: "piper-bot"
+  }
+  display_name: "piper-bot arm geometry"
+  documentation {
+    description: "Geometry and kinematics of the SO-101 arm with its pepper grinder wrist."
+  }
+}

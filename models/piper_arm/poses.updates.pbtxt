@@ -1,0 +1,35 @@
+# proto-file: intrinsic/scene/proto/v1/scene_object_updates.proto
+# proto-message: intrinsic_proto.scene_object.v1.SceneObjectUpdates
+# Written by tools/build_sdf.py; do not edit.
+# The poses of assets/poses.json, moved inside the joint limits where needed.
+updates {
+  set_named_configurations {
+    named_configurations_to_set {
+      name: "staging"
+      joint_positions { key: "shoulder_pan" value: -0.66514 }
+      joint_positions { key: "shoulder_lift" value: -0.91839 }
+      joint_positions { key: "elbow_flex" value: 0.31451 }
+      joint_positions { key: "wrist_flex" value: 0.60144 }
+      joint_positions { key: "wrist_roll" value: 1.61495 }
+      joint_positions { key: "gripper" value: 0.00000 }
+    }
+    named_configurations_to_set {
+      name: "demo"
+      joint_positions { key: "shoulder_pan" value: -1.15611 }
+      joint_positions { key: "shoulder_lift" value: -0.91839 }
+      joint_positions { key: "elbow_flex" value: 0.31451 }
+      joint_positions { key: "wrist_flex" value: 0.60144 }
+      joint_positions { key: "wrist_roll" value: 1.61495 }
+      joint_positions { key: "gripper" value: 0.00000 }
+    }
+    named_configurations_to_set {
+      name: "rest"
+      joint_positions { key: "shoulder_pan" value: -1.15611 }
+      joint_positions { key: "shoulder_lift" value: -1.71042 }
+      joint_positions { key: "elbow_flex" value: 1.31598 }
+      joint_positions { key: "wrist_flex" value: 0.51662 }
+      joint_positions { key: "wrist_roll" value: 1.43117 }
+      joint_positions { key: "gripper" value: 0.00000 }
+    }
+  }
+}

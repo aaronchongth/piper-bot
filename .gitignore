@@ -2,3 +2,5 @@ __pycache__/
 .venv/
 *.swp
 /outputs/
+/bazel-*
+/MODULE.bazel.lock
