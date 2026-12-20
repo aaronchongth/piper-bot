@@ -111,6 +111,28 @@ pillars; RViz shows them. `-- --clear` lowers them.
 - The simulated depth has no noise and no holes. A real D435 has both, above all on glass, shiny metal and edges.
   Do not count on it to see glass.
 
+### Find something and grind on it
+
+```bash
+tools/things.sh put hand         # or any of: plate cup box hand card
+bazel run //tools/move:pepper
+bazel run //tools/move:pepper -- --all --grinds=1                          # on everything in reach, not only the widest
+bazel run //tools/move:pepper -- --only_look --picture=$PWD/outputs/seen.png     # only look, and draw what it found
+```
+
+`-- --hover` goes over the thing and stays there without grinding: the first thing to try on a real arm.
+
+The arm moves out of the picture and looks. A thing is what does not have the table's colour, or sticks up from it, so a
+flat card counts too. The arm goes over the thing's widest place, or over its near side if the middle is out of reach,
+4 to 9 cm above it and around everything else. The grinder turns 120 degrees there and back (`--grinds`, 3 times), and the arm
+moves away.
+
+- The table must be of one colour, and not the colour of what is on it.
+- Things that touch or overlap count as one, and pepper goes near the top of the tallest.
+- Nothing taller than about 12 cm: the arm cannot get above it.
+- Ctrl-C stops the arm and the grinder where they are.
+- **Not for a hand on the real arm yet.** It looks once, before it moves, and does not notice a hand that comes or goes.
+
 ### The real camera, with the arm still simulated
 
 Tested with a D435i. It needs a USB 3 cable and Docker; many USB-C cables are only USB 2, and then its depth does not start.
@@ -126,12 +148,44 @@ bazel run //tools/move:obstacles
 - The driver is [an open pull request](https://github.com/intrinsic-ai/intrinsic-ros-camera-drivers/pull/56), pinned in
   `tools/build_camera_image.sh`. It runs as a privileged container, to reach the camera.
 - Every look levels the camera on the table it sees, which must fill at least a fifth of the picture. That corrects tilt
-  and height. Sideways position and heading are the mount's design, unmeasured.
+  and height. Sideways position and heading are the mount's design, so the mast must sit fully in the arm base: 2 degrees
+  of lean put things 18 mm to the side. Seated, the arm was seen within 2 mm of where its joints say.
 - The real arm is not connected, so where it stands is unknown and it counts as an obstacle, cables included. Turn it out
   of the picture, and clear the table: 40 squares are soon full. Or leave out the part where it stands:
   `bazel run //tools/move:obstacles -- --area=0.15,0.5,-0.05,0.35` (x from, x to, y from, y to). Nothing outside is avoided.
 - The picture does not reach the far right of the area (about y below -0.25). What it cannot see counts as tall.
 - The grinder is wide and a pillar is wider than the thing in it, so a target needs about 10 cm to the side of a thing.
+
+### The real arm, only read
+
+```bash
+tools/build_arm_image.sh         # the ICON module, from two repositories that are private for now
+tools/deploy.sh real-arm
+```
+
+The real arm's joints in ICON and RViz, and the real camera. No joint can get torque, so support the arm when you move it.
+Close everything else that uses the arm's port first.
+
+- `models/piper_arm/real_read_only_config.textproto` says where each joint's zero is. The numbers are this arm's.
+- First `uv run python -m piper_bot.replies 0`: the module wants motors that do not answer a write. LeRobot and the
+  `piper_bot` scripts want the answer: before using them again, stop the solution, cycle the arm's power and run
+  `piper_bot.replies 1 --ids 1 2 3 4 5 6`. Without it their single writes fail, switching torque off included.
+- Starting it lowers each motor's `Torque_Limit` to a fifth until the arm's power is cycled.
+- The grinder's motor is left out.
+
+### The real arm, with torque
+
+```bash
+tools/deploy.sh real-arm-power   # asks first: ICON turns torque on as soon as it starts
+```
+
+Tried with the grinder off: it holds, jogs, and `pepper --hover` goes over a cube that the camera found. The grinder is an
+ICON part here too, not turned yet. The arm's joints are limited to 0.5 rad/s.
+
+- Hold the arm and unfold it first. The folded pose is at the joints' limits, and the planner refuses to start there.
+- Torque goes off when the solution stops or is deployed again, and the arm drops. Keep a hand at the power switch.
+- All six motors need `piper_bot.replies 0`, and the limits of `models/piper_arm/real_config.textproto` stored in them.
+- If ICON faults, clearing the fault turns torque back on.
 
 If ICON is `FAULTED`: `inctl icon clear-faults --address=localhost:17080 --instance_name=icon`, twice if needed.
 Stop everything with `inctl solution stop --address=localhost:17080`.
@@ -146,8 +200,9 @@ Stop everything with `inctl solution stop --address=localhost:17080`.
 | `models/table/`, `models/post/` | the table top, and the demo's obstacle |
 | `configs/scene.updates.pbtxt` | where the grinder, the table and the post are, and which parts may overlap |
 | `configs/icon_sim.textproto` | ICON: the parts `arm` (five joints) and `grinder` |
+| `configs/icon_real*.textproto`, `models/piper_arm/real_*` | the same for the real arm, only read or with torque |
 | `configs/flowstate_ros_bridge.textproto`, `configs/piper.rviz` | RViz's bridge and view |
-| `tools/move/` | planned moves, the demo, and what the D435 sees as obstacles |
+| `tools/move/` | planned moves, the demo, what the D435 sees as obstacles, and `pepper.py`: find something and grind on it |
 | `tools/jogging/` | the jogging tool, from [intrinsic-omts](https://github.com/intrinsic-ai/intrinsic-omts) |
 | `MODULE.bazel`, `bazel/` | the Core pin and its patches, adapted from intrinsic-omts |
 

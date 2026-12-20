@@ -1,0 +1,88 @@
+# proto-file: google/protobuf/any.proto
+# proto-message: google.protobuf.Any
+#
+# The real arm, only read: no joint here can get torque. The module is actuator_chain; the text below is its config.
+# offset_rad is where a motor stands when the model's joint is at zero: the middle of its range in
+# assets/calibration/velma_arm.json, less what the overhead camera showed it to be off (2026-12-20, 9 poses, 2 to 3 mm
+# left): pan 1.1, lift -3.4, elbow -4.4, wrist_flex -3.7, wrist_roll 29.0 degrees. These are this arm's, and wrong after
+# a new calibration or after the wrist was taken off its horn.
+# wrist_roll stops at -2.63, not the model's -2.74: with that zero the rest is past the end of the encoder.
+# The grinder's motor (id 6) is left out: a module that only reads reports all its joints as one arm.
+
+[type.googleapis.com/intrinsic_proto.icon.HardwareModuleConfig]: {
+  name: "piper_arm"
+  drives_realtime_clock: true
+  control_frequency_hz: 100
+  module_config: {
+    [type.googleapis.com/google.protobuf.StringValue]: {
+      value:
+        "bus.transport = serial\n"
+        "bus.interface = /dev/ttyPiperArm\n"
+        "bus.adapter_turnaround_us = 2500\n"
+        "bus.serial.device_turnaround_us = 100\n"
+        "bus.serial.echo = off\n"
+        "chain.period_ns = 10000000\n"
+        "chain.rx_budget_us = 7000\n"
+        "chain.overrun_fault_cycles = 0\n"
+        "chain.tick_tolerance_us = 500000\n"
+        "policies.command_watchdog_cycles = 10\n"
+        "policies.read_only_faults = report\n"
+        "joints = 5\n"
+        "joint.0.name = shoulder_pan\n"
+        "joint.0.id = 1\n"
+        "joint.0.family = feetech\n"
+        "joint.0.model = sts3215-12v\n"
+        "joint.0.read_only = true\n"
+        "joint.0.mode = position\n"
+        "joint.0.offset_rad = 178.15deg\n"
+        "joint.0.pos_min = -1.91986\n"
+        "joint.0.pos_max = 1.91986\n"
+        "joint.0.vel_max = 4.0\n"
+        "joint.0.effort_max = 1.91\n"
+        "joint.1.name = shoulder_lift\n"
+        "joint.1.id = 2\n"
+        "joint.1.family = feetech\n"
+        "joint.1.model = sts3215-12v\n"
+        "joint.1.read_only = true\n"
+        "joint.1.mode = position\n"
+        "joint.1.offset_rad = 185.03deg\n"
+        "joint.1.pos_min = -1.74533\n"
+        "joint.1.pos_max = 1.74533\n"
+        "joint.1.vel_max = 4.0\n"
+        "joint.1.effort_max = 1.91\n"
+        "joint.2.name = elbow_flex\n"
+        "joint.2.id = 3\n"
+        "joint.2.family = feetech\n"
+        "joint.2.model = sts3215-12v\n"
+        "joint.2.read_only = true\n"
+        "joint.2.mode = position\n"
+        "joint.2.offset_rad = 177.11deg\n"
+        "joint.2.pos_min = -1.69\n"
+        "joint.2.pos_max = 1.69\n"
+        "joint.2.vel_max = 4.0\n"
+        "joint.2.effort_max = 1.91\n"
+        "joint.3.name = wrist_flex\n"
+        "joint.3.id = 4\n"
+        "joint.3.family = feetech\n"
+        "joint.3.model = sts3215-12v\n"
+        "joint.3.read_only = true\n"
+        "joint.3.mode = position\n"
+        "joint.3.offset_rad = 182.82deg\n"
+        "joint.3.pos_min = -1.65806\n"
+        "joint.3.pos_max = 1.65806\n"
+        "joint.3.vel_max = 4.0\n"
+        "joint.3.effort_max = 1.91\n"
+        "joint.4.name = wrist_roll\n"
+        "joint.4.id = 5\n"
+        "joint.4.family = feetech\n"
+        "joint.4.model = sts3215-12v\n"
+        "joint.4.read_only = true\n"
+        "joint.4.mode = position\n"
+        "joint.4.offset_rad = 150.96deg\n"
+        "joint.4.pos_min = -2.63\n"
+        "joint.4.pos_max = 2.84121\n"
+        "joint.4.vel_max = 4.0\n"
+        "joint.4.effort_max = 1.91\n"
+    }
+  }
+}

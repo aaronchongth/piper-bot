@@ -1,0 +1,122 @@
+# proto-file: intrinsic/scene/proto/v1/scene_object_updates.proto
+# proto-message: intrinsic_proto.scene_object.v1.SceneObjectUpdates
+# The real arm's limits. The system limits are those in real_config.textproto.
+updates {
+  update_joints {
+    joint_positions { key: "shoulder_pan" value: 0 }
+    joint_positions { key: "shoulder_lift" value: -0.92 }
+    joint_positions { key: "elbow_flex" value: 0.31 }
+    joint_positions { key: "wrist_flex" value: 0.6 }
+    joint_positions { key: "wrist_roll" value: 1.6 }
+    joint_system_limits {
+      key: "shoulder_pan"
+      value {
+        min_position: -1.143
+        max_position: 1.181
+        max_velocity: 0.5
+        max_acceleration: 2
+        max_jerk: 40
+        max_effort: 1.91
+      }
+    }
+    joint_system_limits {
+      key: "shoulder_lift"
+      value {
+        min_position: -1.745
+        max_position: 1.745
+        max_velocity: 0.5
+        max_acceleration: 2
+        max_jerk: 40
+        max_effort: 1.91
+      }
+    }
+    joint_system_limits {
+      key: "elbow_flex"
+      value {
+        min_position: -1.69
+        max_position: 1.62
+        max_velocity: 0.5
+        max_acceleration: 2
+        max_jerk: 40
+        max_effort: 1.91
+      }
+    }
+    joint_system_limits {
+      key: "wrist_flex"
+      value {
+        min_position: -1.658
+        max_position: 1.658
+        max_velocity: 0.5
+        max_acceleration: 2
+        max_jerk: 40
+        max_effort: 1.91
+      }
+    }
+    joint_system_limits {
+      key: "wrist_roll"
+      value {
+        min_position: -2.63
+        max_position: 2.841
+        max_velocity: 0.5
+        max_acceleration: 2
+        max_jerk: 40
+        max_effort: 1.91
+      }
+    }
+    joint_application_limits {
+      key: "shoulder_pan"
+      value {
+        min_position: -1.133
+        max_position: 1.171
+        max_velocity: 0.4
+        max_acceleration: 1.5
+        max_jerk: 30
+        max_effort: 1.91
+      }
+    }
+    joint_application_limits {
+      key: "shoulder_lift"
+      value {
+        min_position: -1.735
+        max_position: 1.735
+        max_velocity: 0.4
+        max_acceleration: 1.5
+        max_jerk: 30
+        max_effort: 1.91
+      }
+    }
+    joint_application_limits {
+      key: "elbow_flex"
+      value {
+        min_position: -1.68
+        max_position: 1.61
+        max_velocity: 0.4
+        max_acceleration: 1.5
+        max_jerk: 30
+        max_effort: 1.91
+      }
+    }
+    joint_application_limits {
+      key: "wrist_flex"
+      value {
+        min_position: -1.648
+        max_position: 1.648
+        max_velocity: 0.4
+        max_acceleration: 1.5
+        max_jerk: 30
+        max_effort: 1.91
+      }
+    }
+    joint_application_limits {
+      key: "wrist_roll"
+      value {
+        min_position: -2.62
+        max_position: 2.831
+        max_velocity: 0.4
+        max_acceleration: 1.5
+        max_jerk: 30
+        max_effort: 1.91
+      }
+    }
+  }
+}

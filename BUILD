@@ -74,6 +74,45 @@ intrinsic_solution(
     object_world_updates = D435_UPDATES,
 )
 
+# The arm and the D435 real, the arm only read: tools/build_arm_image.sh and tools/build_camera_image.sh first. In sim mode
+# without a simulator, because Core's real mode wants a realtime kernel.
+REAL_ASSETS = [a for a in ASSETS if "gazebo" not in a]
+
+intrinsic_solution(
+    name = "piper_real_read_only_solution",
+    assets = REAL_ASSETS + [
+        "//models/overhead_d435:overhead_d435_real",
+        "//models/pillar",
+        "//models/piper_arm:piper_arm_real",
+        "//models/realsense_driver",
+    ],
+    default_operation_mode = "sim",
+    instances = [i for i in D435_INSTANCES if i not in (":gazebo_simulator", ":icon")] + [
+        ":icon_real_read_only",
+        ":overhead_d435_real",
+        ":realsense_driver",
+    ],
+    object_world_updates = D435_UPDATES,
+)
+
+# The same with torque.
+intrinsic_solution(
+    name = "piper_real_solution",
+    assets = REAL_ASSETS + [
+        "//models/overhead_d435:overhead_d435_real",
+        "//models/pillar",
+        "//models/piper_arm:piper_arm_real_power",
+        "//models/realsense_driver",
+    ],
+    default_operation_mode = "sim",
+    instances = [i for i in D435_INSTANCES if i not in (":gazebo_simulator", ":icon")] + [
+        ":icon_real",
+        ":overhead_d435_real",
+        ":realsense_driver",
+    ],
+    object_world_updates = D435_UPDATES,
+)
+
 intrinsic_asset_instance(
     name = "overhead_d435",
     asset = "com.piperbot.overhead_d435",
@@ -140,6 +179,20 @@ intrinsic_asset_instance(
     asset = "ai.intrinsic.generic_realtime_control_service",
     instance_name = "icon",
     service_config = "//configs:icon_sim.textproto",
+)
+
+intrinsic_asset_instance(
+    name = "icon_real_read_only",
+    asset = "ai.intrinsic.generic_realtime_control_service",
+    instance_name = "icon",
+    service_config = "//configs:icon_real_read_only.textproto",
+)
+
+intrinsic_asset_instance(
+    name = "icon_real",
+    asset = "ai.intrinsic.generic_realtime_control_service",
+    instance_name = "icon",
+    service_config = "//configs:icon_real.textproto",
 )
 
 intrinsic_asset_instance(

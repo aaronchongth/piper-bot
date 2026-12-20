@@ -1,0 +1,52 @@
+# proto-file: google/protobuf/any.proto
+# proto-message: google.protobuf.Any
+
+# ICON for the real arm, only read: the part `arm` has joint states and takes no commands. No grinder: see
+# models/piper_arm/real_read_only_config.textproto.
+[type.googleapis.com/intrinsic_proto.icon.IconMainConfig]:  {
+  intrinsic_runtime {
+    name: "intrinsic_runtime"
+  }
+  control_frequency_hz:  100
+  services:  {
+    world_service_from_grpc:  {
+      world_id:  "world"
+    }
+    kinematics_from_world_service:  true
+    assembly_from_world_service:  true
+  }
+  realtime_control_config:  {
+    parts_by_name:  {
+      key:  "arm"
+      value:  {
+        part_type_name:  "HalArmPart"
+        config:  {
+          [type.googleapis.com/intrinsic_proto.icon.HalArmPartConfig]:  {
+            joint_position_state:  {
+              module_name:  "piper_arm"
+              interface_name:  "joint_position_state"
+            }
+            joint_velocity_state:  {
+              module_name:  "piper_arm"
+              interface_name:  "joint_velocity_state"
+            }
+            joint_torque_state:  {
+              module_name:  "piper_arm"
+              interface_name:  "joint_torque_state"
+            }
+            joint_system_limits:  {
+              module_name:  "piper_arm"
+              interface_name:  "joint_system_limits"
+            }
+          }
+        }
+        safety_action_type_name:  "intrinsic.empty"
+        hardware_resource_name:  "piper_arm"
+      }
+    }
+  }
+  hardware_module_names:  "piper_arm"
+  hardware_module_that_drives_clock:  "piper_arm"
+  hardware_module_read_write_timeout_seconds:  1
+  deactivated_hardware_configuration:  {}
+}
