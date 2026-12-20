@@ -57,7 +57,8 @@ The grinder is a part of its own, with one joint: add `--part_name=grinder`.
 `move_robot` plans a path around the table, the mast and the arm itself, and runs it in ICON:
 
 ```bash
-bazel run //tools/move -- --pose=staging                     # or demo
+bazel run //tools/move -- --pose=staging                     # or demo; on the real arm staging or hold
+bazel run //tools/move -- --joints=0,-45,-40,-30,92.5        # five joint angles, degrees
 bazel run //tools/move -- --x=0.25 --y=0.05 --height=0.10    # the grinder's outlet over a point of the table
 ```
 
@@ -124,12 +125,12 @@ bazel run //tools/move:pepper -- --only_look --picture=$PWD/outputs/seen.png    
 
 The arm moves out of the picture and looks. A thing is what does not have the table's colour, or sticks up from it, so a
 flat card counts too. The arm goes over the thing's widest place, or over its near side if the middle is out of reach,
-4 to 9 cm above it and around everything else. The grinder turns 120 degrees there and back (`--grinds`, 3 times), and the arm
+6 to 11 cm above it and around everything else. The grinder turns 120 degrees there and back (`--grinds`, 3 times), and the arm
 moves away.
 
 - The table must be of one colour, and not the colour of what is on it.
 - Things that touch or overlap count as one, and pepper goes near the top of the tallest.
-- Nothing taller than about 12 cm: the arm cannot get above it.
+- Nothing taller than about 10 cm: the arm cannot get above it.
 - Ctrl-C stops the arm and the grinder where they are.
 - **Not for a hand on the real arm yet.** It looks once, before it moves, and does not notice a hand that comes or goes.
 
@@ -185,6 +186,18 @@ ICON part here too, not turned yet. The arm's joints are limited to 0.5 rad/s.
 - Hold the arm and unfold it first. The folded pose is at the joints' limits, and the planner refuses to start there.
 - Torque goes off when the solution stops or is deployed again, and the arm drops. Keep a hand at the power switch.
 - All six motors need `piper_bot.replies 0`, and the limits of `models/piper_arm/real_config.textproto` stored in them.
+- `--pose=hold` is upright and compact, where the motors carry the grinder most easily. Torque stays on there, and the
+  arm falls when it goes off: hold it before stopping.
+- With the grinder, the further out the heavier: by the model the shoulder or elbow carries 1.2 Nm with the grinder 22 cm
+  from the base, 2 Nm at 32 cm, and lifting takes more. The config allows 1.91 Nm, 65 % of what the module rates these 12 V
+  motors at. At 29 cm the arm stalled, and dropped. So `move --x --y` and `pepper` refuse points beyond 25 cm.
+- Every move of `tools/move` stops when a joint is 15 degrees behind its command, or 10 at its end. The arm is then too
+  weak for where it is: hold it from below and stop the solution. Jogging does not check this.
+- The arm hangs below where it is sent, by several degrees with the grinder on. Moves to a point stop 3 cm above it first,
+  see how far off the arm is, and aim that much off (`reach` in `tools/move/motion.py`). It corrects up to 5 cm and
+  15 degrees. If that is not enough but it is within 2 cm, it goes on; otherwise it stays there, says so, and does not grind. On the way, and at a saved pose, it still hangs low.
+- The shoulder's servo has play, which its own angle does not show. With the grinder on, the outlet was about 2.5 cm lower
+  and 1.5 cm nearer the base than ICON says, by the camera. `pepper` stays 6 cm above things for that.
 - If ICON faults, clearing the fault turns torque back on.
 
 If ICON is `FAULTED`: `inctl icon clear-faults --address=localhost:17080 --instance_name=icon`, twice if needed.

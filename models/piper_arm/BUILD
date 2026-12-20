@@ -113,7 +113,7 @@ intrinsic_hardware_device(
     manifest = "manifest.textproto",
 )
 
-# The real arm with torque. Its own limits, and none of the named poses: they were not set on this arm as it is now.
+# The real arm with torque. Its own limits and poses: the rest pose of assets/poses.json is beyond these limits.
 sdf_scene_object(
     name = "sdf_real",
     src = "piper_arm_d435.sdf",
@@ -121,7 +121,10 @@ sdf_scene_object(
         ["*.glb"],
         exclude = ["base.glb"],
     ),
-    updates_pbtxts = ["real_limits.updates.pbtxt"],
+    updates_pbtxts = [
+        "real_limits.updates.pbtxt",
+        "real_poses.updates.pbtxt",
+    ],
 )
 
 intrinsic_scene_object(

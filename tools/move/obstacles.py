@@ -9,7 +9,7 @@ It is one look, not a guard: whatever moves or arrives afterwards is not seen. N
 `real-d435`.
 """
 from absl import app, flags
-from intrinsic.solutions import deployments, errors
+from intrinsic.solutions import errors
 
 from tools.move import look, motion
 
@@ -23,12 +23,14 @@ _SAVE = flags.DEFINE_string("save", None, "Also write the pictures and points to
 def main(argv):
     del argv
     area = look.area(_AREA.value)
-    solution = deployments.connect(address=_ADDRESS.value)
+    solution = motion.connect(_ADDRESS.value)
     if _CLEAR.value:
         look.raise_pillars(solution.world, {}, 0)
         return
     try:
         look.update(solution, area, _STAY.value, _SAVE.value)
+    except motion.Stalled as e:
+        raise SystemExit(str(e)) from None
     except errors.Error as e:
         raise SystemExit(f"The arm could not get out of the picture: {motion.reason(e)}") from e
 

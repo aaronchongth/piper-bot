@@ -1,0 +1,24 @@
+# proto-file: intrinsic/scene/proto/v1/scene_object_updates.proto
+# proto-message: intrinsic_proto.scene_object.v1.SceneObjectUpdates
+# The real arm's poses. staging is that of assets/poses.json. hold is upright and compact: there the motors carry the
+# grinder most easily, about 0.5 Nm by the model. Torque stays on, and the arm falls from there when it goes off.
+updates {
+  set_named_configurations {
+    named_configurations_to_set {
+      name: "staging"
+      joint_positions { key: "shoulder_pan" value: -0.66514 }
+      joint_positions { key: "shoulder_lift" value: -0.91839 }
+      joint_positions { key: "elbow_flex" value: 0.31451 }
+      joint_positions { key: "wrist_flex" value: 0.60144 }
+      joint_positions { key: "wrist_roll" value: 1.61495 }
+    }
+    named_configurations_to_set {
+      name: "hold"
+      joint_positions { key: "shoulder_pan" value: 0.0 }
+      joint_positions { key: "shoulder_lift" value: -0.7854 }
+      joint_positions { key: "elbow_flex" value: -0.69813 }
+      joint_positions { key: "wrist_flex" value: -0.5236 }
+      joint_positions { key: "wrist_roll" value: 1.61443 }
+    }
+  }
+}

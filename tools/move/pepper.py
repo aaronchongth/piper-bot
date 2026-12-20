@@ -20,7 +20,7 @@ from absl import app, flags, logging
 from intrinsic.icon.actions import point_to_point_move_pb2
 from intrinsic.icon.proto import joint_space_pb2
 from intrinsic.icon.python import actions, icon_api
-from intrinsic.solutions import deployments, errors
+from intrinsic.solutions import errors
 from intrinsic.util.grpc import connection
 
 from tools.move import look, motion
@@ -30,7 +30,8 @@ COLOUR = 25                         # how far from the table's colour a thing's 
 SMALL = 0.010                       # m: a thing is at least this far across both ways
 EDGE = 0.02                         # m: stay this far from the edge when the middle is out of reach
 SHOULDER = 0.02                     # m: grind on what is no further than this below the thing's top
-GAPS = (0.04, 0.05, 0.07, 0.09)     # m from the thing to the outlet, the first that the arm can reach
+GAPS = (0.06, 0.07, 0.09, 0.11)     # m from the thing to the outlet, the first that the arm can reach. The real arm is about
+                                    # 2.5 cm lower than it knows: its shoulder has play, which the grinder's weight takes up
 TILT = math.radians(3)
 TURN = math.radians(60)             # the grinder goes this far to either side of its middle: 120 degrees, as piper_bot/pepper.py
 JAMMED, PUSHED = math.radians(25), math.radians(5)      # off by more than this, the grinder is stuck or the arm is pushed away
@@ -122,8 +123,11 @@ def go_over(solution, places):
     for x, y, z in places:
         for gap in GAPS:
             try:
-                motion.run(solution, motion.over((x, y, z + gap), TILT))
+                motion.reach(solution, (x, y, z + gap), TILT)
                 return (x, y, z), gap
+            except motion.TooFar as e:
+                print(f"  {e}")
+                break
             except errors.Error as e:
                 if not motion.refused(e):
                     raise
@@ -155,7 +159,7 @@ def main(argv):
     if _HOVER.value and (_ALL.value or _LOOK.value):
         raise app.UsageError("--hover goes with neither --all nor --only_look.")
     area = look.area(_AREA.value)
-    solution = deployments.connect(address=_ADDRESS.value)
+    solution = motion.connect(_ADDRESS.value, _INSTANCE.value)
     logging.set_verbosity(logging.FATAL)    # a refused plan is not worth a traceback
     icon = icon_api.Client.connect_with_params(connection.ConnectionParams(_ADDRESS.value, _INSTANCE.value))
     done = 0
@@ -190,6 +194,8 @@ def main(argv):
             look.get_out(solution)
     except errors.Error as e:
         raise SystemExit(f"A move failed: {motion.reason(e)}") from e
+    except (motion.Sagged, motion.Stalled) as e:
+        raise SystemExit(f"\nSTOPPED WITHOUT FINISHING. Things ground on: {done}.\n{e}") from None
     except KeyboardInterrupt:
         raise SystemExit("\nStopped. The arm stays where it is.") from None
     if things and not done:

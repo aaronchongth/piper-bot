@@ -19,7 +19,7 @@ from intrinsic.icon.proto import joint_space_pb2
 from intrinsic.icon.python import actions, icon_api
 from intrinsic.icon.python import errors as icon_errors
 from intrinsic.math.python import data_types
-from intrinsic.solutions import deployments, errors
+from intrinsic.solutions import errors
 from intrinsic.util.grpc import connection
 
 from tools.move import motion
@@ -81,7 +81,7 @@ def ask_icon(icon, what, goal, velocity=None):
 
 def main(argv):
     del argv
-    solution = deployments.connect(address=_ADDRESS.value)
+    solution = motion.connect(_ADDRESS.value, _INSTANCE.value)
     world = solution.world
     logging.set_verbosity(logging.FATAL)    # ICON's client logs a traceback for every refusal
     icon = icon_api.Client.connect_with_params(connection.ConnectionParams(_ADDRESS.value, _INSTANCE.value))
